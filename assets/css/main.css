@@ -1844,19 +1844,44 @@ html[dir="rtl"] .timeline-item::before {
 .booking-input:focus,
 .booking-select:focus {
   outline: none;
-  border-color: var(--ocean-blue);
-  box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.15);
+  border-color: var(--cyan-turquoise);
+  box-shadow: 0 0 0 3px rgba(0, 180, 219, 0.2);
 }
 
 .booking-room-badge {
   display: inline-block;
-  background: rgba(0, 180, 219, 0.1);
-  color: var(--ocean-blue);
+  background: rgba(0, 180, 219, 0.12);
+  color: var(--primary-navy);
   font-size: 0.72rem;
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 4px;
   margin-left: 4px;
+}
+
+.mobile-sticky-book-btn {
+  background: linear-gradient(135deg, var(--primary-navy) 0%, var(--cyan-turquoise) 100%) !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px rgba(8, 94, 168, 0.35) !important;
+  border: none !important;
+}
+
+.mobile-sticky-book-btn:hover,
+.mobile-sticky-book-btn:active {
+  background: linear-gradient(135deg, #064b86 0%, #0099bb 100%) !important;
+  color: #FFFFFF !important;
+}
+
+/* RTL telephone placeholder fix */
+html[lang="ar"] input[type="tel"] {
+  direction: ltr;
+  text-align: right;
+  unicode-bidi: plaintext;
+}
+html[lang="ar"] input[type="tel"]::placeholder {
+  direction: rtl;
+  text-align: right;
 }
 
 /* Mobile: Collapse 2-column grids to 1-column full width for 100% equal alignment */
@@ -1880,13 +1905,6 @@ html[dir="rtl"] .timeline-item::before {
     height: 48px !important;
     min-height: 48px !important;
     font-size: 1rem !important; /* Prevents auto-zoom on mobile */
-  }
-
-  .mobile-sticky-book-btn {
-    background: linear-gradient(135deg, var(--ocean-blue), #0099cc);
-    color: #FFFFFF !important;
-    font-weight: 700;
-    box-shadow: 0 3px 10px rgba(0, 119, 182, 0.3);
   }
 }
 
