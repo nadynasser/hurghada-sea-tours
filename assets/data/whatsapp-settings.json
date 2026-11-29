@@ -81,6 +81,7 @@
     "childRateRatio": 0.5,
     "infantRateRatio": 0,
     "childMaxAge": 5,
+    "infantMaxAge": 2,
     "zones": [
       {
         "id": "hurghada_city",

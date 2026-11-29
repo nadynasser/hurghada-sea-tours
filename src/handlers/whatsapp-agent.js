@@ -91,8 +91,8 @@ async function fetchLiveWebsiteCatalog(env) {
         sections.push(
           `[LIVE TRANSFER ZONES & CHILD POLICY]\n` +
           `Currency: ${settingsData.transferRates.defaultCurrency || 'EUR'}\n` +
-          `Child rate (ages 5-11): ${(settingsData.transferRates.childRateRatio || 0.5) * 100}% of adult price\n` +
-          `Infant rate (under ${settingsData.transferRates.childMaxAge || 5}): Free\n` +
+          `Child rate (under 6 years / ages 2-5): ${(settingsData.transferRates.childRateRatio || 0.5) * 100}% of adult price\n` +
+          `Infant rate (under 2 years): Free\n` +
           zonesSummary
         );
       }
@@ -493,7 +493,7 @@ function runRuleBasedSalesEngine(text, history, name) {
     else if (hasKids && hasAges) confirmed.push(`✅ الأطفال وأعمارهم: تم تسجيلهم${kidsMatch ? ' (' + kidsMatch[1] + ')' : ''}`);
     else if (hasKids) {
       confirmed.push(`✅ عدد الأطفال: ${kidsMatch ? kidsMatch[1] : 'تم استلامه'}`);
-      missing.push(`❓ أعمار الأطفال (لأن أقل من 5 سنوات مجاناً و 5-11 سنة بنصف السعر)`);
+      missing.push(`❓ أعمار الأطفال (لأن الأطفال أقل من 6 سنوات بنصف السعر والرضع أقل من سنتين مجاناً)`);
     }
     else missing.push(`❓ هل معكم أطفال؟ (وإذا نعم، كم عددهم وأعمارهم)`);
 

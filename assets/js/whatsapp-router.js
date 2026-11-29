@@ -412,7 +412,8 @@
           if (hasFormInputs) {
             let msg = `مرحباً Hurghada Sea Tours! أود حجز رحلة:\n🏖️ الرحلة: ${targetProduct} (${targetPrice || ''})\n`;
             if (form.date) msg += `📅 تاريخ الرحلة: ${form.date}\n`;
-            if (form.adults) msg += `👥 عدد الأفراد: ${form.adults}${form.kids ? '، ' + form.kids : ''}\n`;
+            if (form.adults) msg += `👥 البالغين: ${form.adults}\n`;
+            if (form.kids && form.kids !== '0') msg += `🧒 الأطفال (أقل من 6 سنوات): ${form.kids} (الرضع تحت سنتين مجاناً)\n`;
             if (loc) {
               msg += `📍 موقع الاستقبال / الفندق: ${loc}\n`;
             } else {
@@ -428,7 +429,8 @@
           if (hasFormInputs) {
             let msg = `Hallo Hurghada Sea Tours! Ich möchte folgenden Ausflug buchen:\n🏖️ Ausflug: ${targetProduct} (${targetPrice || ''})\n`;
             if (form.date) msg += `📅 Reisedatum: ${form.date}\n`;
-            if (form.adults) msg += `👥 Personen: ${form.adults}${form.kids ? ', ' + form.kids : ''}\n`;
+            if (form.adults) msg += `👥 Erwachsene: ${form.adults}\n`;
+            if (form.kids && form.kids !== '0') msg += `🧒 Kinder (unter 6 Jahre): ${form.kids} (unter 2 Jahre kostenlos)\n`;
             if (loc) {
               msg += `📍 Abholort / Hotel: ${loc}\n`;
             } else {
@@ -444,7 +446,8 @@
           if (hasFormInputs) {
             let msg = `Здравствуйте, Hurghada Sea Tours! Я хочу забронировать:\n🏖️ Экскурсия: ${targetProduct} (${targetPrice || ''})\n`;
             if (form.date) msg += `📅 Дата поездки: ${form.date}\n`;
-            if (form.adults) msg += `👥 Гости: ${form.adults}${form.kids ? ', ' + form.kids : ''}\n`;
+            if (form.adults) msg += `👥 Взрослые: ${form.adults}\n`;
+            if (form.kids && form.kids !== '0') msg += `🧒 Дети (до 6 лет): ${form.kids} (до 2 лет бесплатно)\n`;
             if (loc) {
               msg += `📍 Отель / Локация: ${loc}\n`;
             } else {
@@ -460,7 +463,8 @@
           if (hasFormInputs) {
             let msg = `Cześć Hurghada Sea Tours! Chciałbym zarezerwować wycieczkę:\n🏖️ Wycieczka: ${targetProduct} (${targetPrice || ''})\n`;
             if (form.date) msg += `📅 Data rejsu: ${form.date}\n`;
-            if (form.adults) msg += `👥 Uczestnicy: ${form.adults}${form.kids ? ', ' + form.kids : ''}\n`;
+            if (form.adults) msg += `👥 Dorośli: ${form.adults}\n`;
+            if (form.kids && form.kids !== '0') msg += `🧒 Dzieci (poniżej 6 lat): ${form.kids} (do 2 lat gratis)\n`;
             if (loc) {
               msg += `📍 Hotel / Lokalizacja: ${loc}\n`;
             } else {
@@ -476,7 +480,8 @@
         if (hasFormInputs) {
           let msg = `Hi Hurghada Sea Tours! I would like to book:\n🏖️ Tour: ${targetProduct} (${targetPrice || ''})\n`;
           if (form.date) msg += `📅 Travel Date: ${form.date}\n`;
-          if (form.adults) msg += `👥 Guests: ${form.adults}${form.kids ? ', ' + form.kids : ''}\n`;
+          if (form.adults) msg += `👥 Adults: ${form.adults}\n`;
+          if (form.kids && form.kids !== '0') msg += `🧒 Children (Under 6): ${form.kids} (Infants under 2 Free)\n`;
           if (loc) {
             msg += `📍 Pickup Location / Hotel: ${loc}\n`;
           } else {
