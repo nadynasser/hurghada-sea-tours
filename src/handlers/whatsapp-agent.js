@@ -611,10 +611,25 @@ function runRuleBasedSalesEngine(text, history, name) {
 }
 
 function detectLanguage(text) {
-  if (/[\u0600-\u06FF]/.test(text)) return 'ar';
-  if (/[\u0400-\u04FF]/.test(text)) return 'ru';
-  if (/\b(hallo|guten|ausflug|buchen|bitte|danke|erwachsene|kinder)\b/i.test(text)) return 'de';
-  if (/\b(cześć|dzien dobry|wycieczka|rezerwacja|proszę|dziękuję|dzieci)\b/i.test(text)) return 'pl';
+  const arabicCount = (text.match(/[\u0600-\u06FF]/g) || []).length;
+  const cyrillicCount = (text.match(/[\u0400-\u04FF]/g) || []).length;
+  const latinCount = (text.match(/[a-zA-ZäöüßÄÖÜąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g) || []).length;
+
+  // Choose script by dominant character count (prevents 1 Arabic hotel name from flipping an English/German msg to Arabic)
+  if (arabicCount > 0 && arabicCount >= latinCount && arabicCount >= cyrillicCount) {
+    return 'ar';
+  }
+  if (cyrillicCount > 0 && cyrillicCount >= latinCount) {
+    return 'ru';
+  }
+
+  // Latin script: differentiate DE, PL, EN
+  if (/[äöüßÄÖÜ]/.test(text) || /\b(hallo|guten|ausflug|buchen|bitte|danke|erwachsene|kinder|ich|wir|für|möchte|personen|abholung|preis)\b/i.test(text)) {
+    return 'de';
+  }
+  if (/[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/.test(text) || /\b(cześć|dzien|dobry|wycieczka|rezerwacja|proszę|dziękuję|dzieci|chciałbym|ile|osób|dorosłych|transfer)\b/i.test(text)) {
+    return 'pl';
+  }
   return 'en';
 }
 
