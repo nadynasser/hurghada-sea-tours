@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
@@ -248,9 +248,9 @@
               <label for="subDateAr">تاريخ الرحلة</label>
               <input type="date" id="subDateAr" class="booking-input" required>
             </div>
-            <div class="booking-field" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="booking-field booking-grid-2">
               <div>
-                <label for="subAdultsAr">البالغين</label>
+                <label for="subAdultsAr">👥 البالغين</label>
                 <select id="subAdultsAr" class="booking-select">
                   <option value="1">1 فرد</option>
                   <option value="2" selected>فردان (2)</option>
@@ -258,7 +258,7 @@
                 </select>
               </div>
               <div>
-                <label for="subKidsAr">الأطفال</label>
+                <label for="subKidsAr">🧒 الأطفال (أقل من 6 سنوات · الرضع مجاناً)</label>
                 <select id="subKidsAr" class="booking-select">
                   <option value="0">بدون أطفال</option>
                   <option value="1" selected>طفل واحد</option>
@@ -267,7 +267,7 @@
               </div>
             </div>
             <div class="booking-field">
-              <label for="bookHotelAr">اسم الفندق أو موقع التوصيل</label>
+              <label for="bookHotelAr">🏨 اسم الفندق أو موقع التوصيل</label>
               <div class="location-picker-group">
                 <input type="text" id="bookHotelAr" class="booking-input" placeholder="مثال: فندق سيجال ريزورت أو الشيراتون">
                 <button type="button" class="btn-gps-pin" onclick="window.HSTShareLocation('bookHotelAr', this)" title="تحديد موقعي الجغرافي GPS">
@@ -277,14 +277,14 @@
               <span class="location-picker-hint">اضغط على زر (تحديد موقعي) لمشاركة موقع فندقك/منتجعك بدقة</span>
             </div>
 
-            <div class="booking-field" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="booking-field booking-grid-2">
               <div>
-                <label for="bookRoomAr">رقم الغرفة (إذا كنت بالفندق)</label>
-                <input type="text" id="bookRoomAr" class="booking-input" placeholder="مثال: 204">
+                <label for="bookRoomAr">🚪 رقم الغرفة <span class="booking-room-badge">إذا كنت بالفندق</span></label>
+                <input type="text" id="bookRoomAr" class="booking-input" placeholder="مثال: غرفة 204 أو فيلا 12">
               </div>
               <div>
-                <label for="bookBackupPhoneAr">واتساب احتياطي للمندوب</label>
-                <input type="tel" id="bookBackupPhoneAr" class="booking-input" placeholder="مثال: 010xxxxxxxx">
+                <label for="bookBackupPhoneAr">📱 واتساب/هاتف احتياطي للمندوب</label>
+                <input type="tel" id="bookBackupPhoneAr" class="booking-input" placeholder="مثال: 010xxxxxxxx أو رقمك">
               </div>
             </div>
 
@@ -303,7 +303,8 @@
     </div>
   </div>
 
-  <div id="whatsapp-inquiry" class="whatsapp-anchor" style="position:relative; top:-80px; visibility:hidden;"></div>`r`n  <footer class="site-footer" style="margin-top:60px;">
+  <div id="whatsapp-inquiry" class="whatsapp-anchor" style="position:relative; top:-80px; visibility:hidden;"></div>
+  <footer class="site-footer" style="margin-top:60px;">
     <div class="container">
       <div class="footer-bottom" style="border:none; padding:0;">
         <p>&copy; 2026 Hurghada Sea Tours · ترخيص #2344</p>
@@ -317,8 +318,8 @@
       <span class="label">الغواصة</span>
       <span class="val">€20 / للفرد</span>
     </div>
-    <a href="#whatsapp-inquiry" class="btn btn-whatsapp btn-sm" data-wa-tour="Semi-Submarine Tour" data-wa-price="€20" data-product-id="semi-submarine">
-      <span>💬 واتساب</span>
+    <a href="#booking-form" class="btn btn-primary btn-sm mobile-sticky-book-btn">
+      <span>📅 احجز الآن وأدخل بياناتك</span>
     </a>
   </div>
 

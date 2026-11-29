@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -265,8 +265,29 @@
               <label for="subDate">Select Travel Date</label>
               <input type="date" id="subDate" class="booking-input" required>
             </div>
+            <div class="booking-field booking-grid-2">
+              <div>
+                <label for="bookAdults">👥 Adults</label>
+                <select id="bookAdults" class="booking-select">
+                  <option value="1">1 Adult</option>
+                  <option value="2" selected>2 Adults</option>
+                  <option value="3">3 Adults</option>
+                  <option value="4">4 Adults</option>
+                  <option value="5+">5+ Adults</option>
+                </select>
+              </div>
+              <div>
+                <label for="bookChildren">🧒 Children (Under 6 · Under 2 Free)</label>
+                <select id="bookChildren" class="booking-select">
+                  <option value="0" selected>0 Children</option>
+                  <option value="1">1 Child</option>
+                  <option value="2">2 Children</option>
+                  <option value="3+">3+ Children</option>
+                </select>
+              </div>
+            </div>
             <div class="booking-field">
-              <label for="bookHotel">Hotel or Pickup Location</label>
+              <label for="bookHotel">🏨 Hotel or Pickup Location (GPS Pin)</label>
               <div class="location-picker-group">
                 <input type="text" id="bookHotel" class="booking-input" placeholder="e.g. Albatros Palace or Sheraton Road">
                 <button type="button" class="btn-gps-pin" onclick="window.HSTShareLocation('bookHotel', this)" title="Pin my current GPS Location">
@@ -276,13 +297,13 @@
               <span class="location-picker-hint">Tap Pin GPS to auto-share your hotel/resort location</span>
             </div>
 
-            <div class="booking-field" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="booking-field booking-grid-2">
               <div>
-                <label for="bookRoom">Room No. (If at Hotel)</label>
-                <input type="text" id="bookRoom" class="booking-input" placeholder="e.g. 204">
+                <label for="bookRoom">🚪 Room No. <span class="booking-room-badge">If at Hotel</span></label>
+                <input type="text" id="bookRoom" class="booking-input" placeholder="e.g. 204 or Villa 12">
               </div>
               <div>
-                <label for="bookBackupPhone">Backup WhatsApp (Optional)</label>
+                <label for="bookBackupPhone">📱 Backup WhatsApp (Optional)</label>
                 <input type="tel" id="bookBackupPhone" class="booking-input" placeholder="e.g. +49 170...">
               </div>
             </div>
@@ -302,7 +323,8 @@
     </div>
   </div>
 
-  <div id="whatsapp-inquiry" class="whatsapp-anchor" style="position:relative; top:-80px; visibility:hidden;"></div>`r`n  <footer class="site-footer" style="margin-top:60px;">
+  <div id="whatsapp-inquiry" class="whatsapp-anchor" style="position:relative; top:-80px; visibility:hidden;"></div>
+  <footer class="site-footer" style="margin-top:60px;">
     <div class="container">
       <div class="footer-bottom" style="border:none; padding:0;">
         <p>&copy; 2026 Hurghada Sea Tours · Official Ministry of Tourism License #2344</p>
@@ -316,8 +338,8 @@
       <span class="label">Semi-Submarine</span>
       <span class="val">€20 / Adult</span>
     </div>
-    <a href="#whatsapp-inquiry" class="btn btn-whatsapp btn-sm" data-wa-tour="Semi-Submarine Tour" data-wa-price="€20" data-product-id="semi-submarine">
-      <span>💬 Book via WhatsApp</span>
+    <a href="#booking-form" class="btn btn-primary btn-sm mobile-sticky-book-btn">
+      <span>📅 Book Now &amp; Details</span>
     </a>
   </div>
 

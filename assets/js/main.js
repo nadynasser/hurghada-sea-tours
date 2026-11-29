@@ -149,6 +149,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Smooth scroll and focus on booking form
+  document.querySelectorAll('a[href="#booking-form"]').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      const target = document.querySelector('#booking-form');
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => {
+          const firstInput = target.querySelector('input:not([type="hidden"]), select');
+          if (firstInput) firstInput.focus({ preventScroll: true });
+        }, 350);
+      }
+    });
+  });
+
   // 5. Ensure WhatsApp routing triggers on all elements
   if (window.HSTWhatsAppRouter) {
     window.HSTWhatsAppRouter.bindAllElements();
