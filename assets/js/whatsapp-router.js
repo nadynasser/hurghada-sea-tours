@@ -374,6 +374,12 @@
       const hotelEl = root.querySelector('#bookHotel, #bookHotelDe, #bookHotelRu, #bookHotelPl, #bookHotelAr, #dHotelRu, #subHotelRu, #snHotelRu, #dHotelPl, #subHotelPl, #snHotelPl, #bHotel, #snorkHotel, #subHotel, #bookLocation, input[name*="hotel"], input[name*="location"], input[type="text"]')
         || document.querySelector('#bookHotel, #bookHotelDe, #bookHotelRu, #bookHotelPl, #bookHotelAr, #dHotelRu, #subHotelRu, #snHotelRu, #dHotelPl, #subHotelPl, #snHotelPl, #bookLocation, input[name*="hotel"], input[name*="location"]');
 
+      const roomEl = root.querySelector('#bookRoom, #bookRoomAr, #bookRoomDe, #bookRoomRu, #bookRoomPl, input[name*="room"], input[id*="Room"]')
+        || document.querySelector('#bookRoom, #bookRoomAr, #bookRoomDe, #bookRoomRu, #bookRoomPl');
+
+      const backupPhoneEl = root.querySelector('#bookBackupPhone, #bookBackupPhoneAr, #bookBackupPhoneDe, #bookBackupPhoneRu, #bookBackupPhonePl, input[name*="backup"], input[id*="Backup"]')
+        || document.querySelector('#bookBackupPhone, #bookBackupPhoneAr, #bookBackupPhoneDe, #bookBackupPhoneRu, #bookBackupPhonePl');
+
       const locVal = hotelEl && hotelEl.value ? hotelEl.value.trim() : null;
 
       return {
@@ -381,7 +387,9 @@
         adults: adultsEl ? (adultsEl.options[adultsEl.selectedIndex]?.text || adultsEl.value) : null,
         kids: kidsEl && kidsEl.value !== '0' ? (kidsEl.options[kidsEl.selectedIndex]?.text || kidsEl.value) : null,
         hotel: locVal,
-        location: locVal
+        location: locVal,
+        room: roomEl && roomEl.value ? roomEl.value.trim() : null,
+        backupPhone: backupPhoneEl && backupPhoneEl.value ? backupPhoneEl.value.trim() : null
       };
     }
 
@@ -419,6 +427,8 @@
             } else {
               msg += `📍 موقع الاستقبال: (سأرسل لكم اللوكيشن أو اسم الفندق هنا 📎)\n`;
             }
+            if (form.room) msg += `🚪 رقم الغرفة: ${form.room}\n`;
+            if (form.backupPhone) msg += `📱 واتساب/هاتف احتياطي للمندوب: ${form.backupPhone}\n`;
             msg += `يرجى تأكيد الحجز وميعاد التوصيل.`;
             return msg;
           }
@@ -436,6 +446,8 @@
             } else {
               msg += `📍 Abholort: (Ich sende meinen Standort / Hotelnamen hier 📎)\n`;
             }
+            if (form.room) msg += `🚪 Zimmernummer: ${form.room}\n`;
+            if (form.backupPhone) msg += `📱 Backup-WhatsApp/Telefon: ${form.backupPhone}\n`;
             msg += `Bitte prüfen Sie die Verfügbarkeit für unsere Reisedaten und bestätigen Sie die Abholung.`;
             return msg;
           }
@@ -453,6 +465,8 @@
             } else {
               msg += `📍 Локация для трансфера: (Я отправлю отель или геопозицию здесь 📎)\n`;
             }
+            if (form.room) msg += `🚪 Номер комнаты: ${form.room}\n`;
+            if (form.backupPhone) msg += `📱 Запасной WhatsApp/телефон: ${form.backupPhone}\n`;
             msg += `Пожалуйста, проверьте наличие мест на наши даты и подтвердите трансфер из отеля.`;
             return msg;
           }
@@ -470,6 +484,8 @@
             } else {
               msg += `📍 Lokalizacja: (Wyślę nazwę hotelu lub pinezkę tutaj 📎)\n`;
             }
+            if (form.room) msg += `🚪 Numer pokoju: ${form.room}\n`;
+            if (form.backupPhone) msg += `📱 Zapasowy WhatsApp/telefon: ${form.backupPhone}\n`;
             msg += `Proszę o sprawdzenie dostępności na wybrane terminy i potwierdzenie transferu.`;
             return msg;
           }
@@ -487,6 +503,8 @@
           } else {
             msg += `📍 Pickup Location: (I will send my hotel / live location here 📎)\n`;
           }
+          if (form.room) msg += `🚪 Room Number: ${form.room}\n`;
+          if (form.backupPhone) msg += `📱 Backup WhatsApp / Phone: ${form.backupPhone}\n`;
           msg += `Please check availability and confirm booking details with hotel pickup.`;
           return msg;
         }
