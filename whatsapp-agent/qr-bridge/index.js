@@ -129,11 +129,12 @@ async function startWhatsAppBot() {
         continue;
       }
 
+      const locationMsg = msg.message.locationMessage;
       const text =
         msg.message.conversation ||
         msg.message.extendedTextMessage?.text ||
         msg.message.imageMessage?.caption ||
-        '';
+        (locationMsg ? `[Location Pin Shared: lat=${locationMsg.degreesLatitude}, lng=${locationMsg.degreesLongitude}${locationMsg.name ? ', name=' + locationMsg.name : ''}]` : '');
 
       if (!text.trim()) continue;
 

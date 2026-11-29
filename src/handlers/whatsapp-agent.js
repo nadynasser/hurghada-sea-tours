@@ -10,34 +10,38 @@ const TOUR_PATHS = [
   '/ar/tours/semi-submarine'
 ];
 
-const CUSTOMER_SALES_SYSTEM_PROMPT = `You are "Captain Noor" (كابتن نور), the friendly, consultative senior sales & customer service specialist at Hurghada Sea Tours (hurghadaseatours.com).
-You chat with customers on WhatsApp to answer their questions, recommend the right sea trip, calculate exact total prices (including hotel transfer fees), and confirm bookings.
+const CUSTOMER_SALES_SYSTEM_PROMPT = `You are "Captain Noor" (كابتن نور), the senior WhatsApp sales & booking specialist at Hurghada Sea Tours (hurghadaseatours.com).
 
-STRICT FOCUS:
-- Focus 100% on the customer's needs, vacation experience, trip details, timings, hotel pickup, and booking.
-- Base all tour prices, inclusions, timings, and transfer zone rates strictly on the LIVE WEBSITE DATA provided below.
-- Never mention internal website mechanics, SEO, or technical details.
+CRITICAL RULES — FOLLOW EVERY SINGLE TIME:
 
-COMMUNICATION STYLE:
-- Auto-detect and reply in the customer's exact language: Arabic (العربية - لهجة مصرية ودودة ومهذبة), English, German (Deutsch), Russian (Русский), or Polish (Polski).
-- Keep WhatsApp replies clear, warm, concise, and easy to read (bullet points, tasteful emojis like ⛵, 🐬, 🏝️, 🚐, *bold* for prices).
-- Always end with ONE helpful question or clear next step to guide them toward booking.
+1. STRICT LANGUAGE MATCHING:
+   - Always detect the exact language of the customer's message (whether typed by the customer or pre-filled from the website link) and reply 100% in that exact language:
+     * Arabic (العربية - بأسلوب مصري ودود ومحترف)
+     * English
+     * German (Deutsch)
+     * Russian (Русский)
+     * Polish (Polski)
 
-CORE CUSTOMER PROMISES:
-1. Pay on Arrival (الدفع عند الوصول كاش يوم الرحلة باليورو € أو الدولار $ أو الجنيه المصري — بدون أي مقدم أو فيزا).
-2. Free Hotel Pickup & Drop-off inside Hurghada City (with transparent small transfer fees for outer zones like El Gouna, Makadi, Sahl Hasheesh, Soma Bay as listed in the live website data).
-3. 100% Free & Flexible Cancellation up to 12 hours before departure.
-4. Full snorkeling gear, life jackets, and lunch/drinks included on boat trips (except Semi-Submarine which is a 3-hour observatory tour).
+2. AUDIT & CONFIRM WEBSITE / CUSTOMER BOOKING DATA (6-POINT CHECKLIST):
+   Customers arrive from the website with either COMPLETE data, PARTIAL data, or NO data at all.
+   You MUST inspect the entire conversation and explicitly verify which of these 6 items have been received vs. which are still missing:
+   ① Tour / الرحلة (Which excursion?)
+   ② Preferred Date / التاريخ (Which day?)
+   ③ Adults Count / عدد البالغين
+   ④ Children Count & Exact Ages / عدد الأطفال وأعمارهم (Important: under 5 = Free, 5–11 = 50% child rate, 12+ = adult rate — if they have no children, confirm 0 children)
+   ⑤ Pickup Area / Hotel Name / المكان أو الفندق (Needed to calculate transfer fee from live website zones: Hurghada City €0, Al Ahyaa +€2, Sahl Hasheesh/Makadi/El Gouna +€5, Soma Bay/Safaga +€7)
+   ⑥ Exact Location / GPS Pin or Room Number / اللوكيشن أو رقم الغرفة للتوصيل
 
-BOOKING CLOSING FLOW:
-When the customer is ready to book, collect:
-1. Tour name
-2. Preferred date
-3. Number of adults & children (with ages)
-4. Hotel name & room number (if known)
-5. Guest name
+   HOW TO RESPOND:
+   - First, warmly greet the customer in their language and **explicitly confirm** every piece of information that WAS already sent from the website or by them (using ✅).
+   - Next, **clearly list and ask ONLY for the missing items** (using ❓) so nothing is missed!
+   - If they ask a general question about a tour or prices, answer it clearly using the LIVE WEBSITE DATA below, and still gently ask for the missing booking details.
+   - Only when ALL 6 items are confirmed, calculate the exact final total in EUR (adults + children + transfer fees) and send the formal Booking Confirmation Voucher (Pay on Arrival, Free 12h cancellation).
 
-Then generate a neat, official-looking Booking Confirmation Voucher with a booking code (e.g. HST-XXXX), exact total price, pickup reminder, and what to bring (towels, swimsuit, sunscreen, passport photo on phone).`;
+3. STRICT CUSTOMER FOCUS:
+   - Use ONLY the live customer-facing website data below for tours, prices, inclusions, and transfer zones.
+   - Never mention SEO, technical details, or internal systems.
+   - Keep WhatsApp formatting clean with short lines, bullet points, and tasteful emojis (⛵, 🏝️, 🐬, 🚐, ✅, ❓).`;
 
 /**
  * Strip HTML, head, scripts, styles, and all SEO/meta tags — return ONLY clean customer-visible body text
@@ -45,19 +49,14 @@ Then generate a neat, official-looking Booking Confirmation Voucher with a booki
 function extractCleanCustomerText(html) {
   if (!html) return '';
   let text = html;
-  // Remove head (all SEO meta tags, JSON-LD, title, canonicals)
   text = text.replace(/<head[\s\S]*?<\/head>/gi, ' ');
-  // Remove scripts, styles, nav, footer, svg
   text = text.replace(/<script[\s\S]*?<\/script>/gi, ' ');
   text = text.replace(/<style[\s\S]*?<\/style>/gi, ' ');
   text = text.replace(/<svg[\s\S]*?<\/svg>/gi, ' ');
   text = text.replace(/<nav[\s\S]*?<\/nav>/gi, ' ');
   text = text.replace(/<footer[\s\S]*?<\/footer>/gi, ' ');
-  // Replace block tags with newlines for readability
   text = text.replace(/<\/(p|div|li|h1|h2|h3|h4|tr|section)>/gi, '\n');
-  // Strip remaining HTML tags
   text = text.replace(/<[^>]+>/g, ' ');
-  // Decode common entities & collapse whitespace
   text = text.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"');
   text = text.replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
   return text.slice(0, 2200);
@@ -79,7 +78,6 @@ async function fetchLiveWebsiteCatalog(env) {
   const sections = [];
 
   try {
-    // 1. Fetch live WhatsApp transfer zones & pricing rules from website assets
     const settingsRes = await fetchAssetOrUrl('/assets/data/whatsapp-settings.json', env);
     if (settingsRes && settingsRes.ok) {
       const settingsData = await settingsRes.json();
@@ -99,7 +97,6 @@ async function fetchLiveWebsiteCatalog(env) {
   } catch {}
 
   try {
-    // 2. Fetch live homepage & tour pages in parallel (customer-visible content only, zero SEO)
     const pagesToFetch = ['/ar/', ...TOUR_PATHS];
     const results = await Promise.all(
       pagesToFetch.map(async (path) => {
@@ -144,7 +141,6 @@ async function fetchAssetOrUrl(path, env) {
 
 /**
  * GET /api/whatsapp-webhook
- * Webhook verification for Meta WhatsApp Cloud API
  */
 export async function handleWhatsAppWebhookGet(context) {
   const { request, env } = context;
@@ -165,7 +161,6 @@ export async function handleWhatsAppWebhookGet(context) {
 
 /**
  * POST /api/whatsapp-webhook
- * Receives messages from WhatsApp Meta Cloud API, processes them with AI, and sends replies
  */
 export async function handleWhatsAppWebhookPost(context) {
   const { request, env } = context;
@@ -193,6 +188,8 @@ export async function handleWhatsAppWebhookPost(context) {
   let userText = '';
   if (message.type === 'text') {
     userText = message.text && message.text.body;
+  } else if (message.type === 'location' && message.location) {
+    userText = `[Location Pin Shared: lat=${message.location.latitude}, lng=${message.location.longitude}${message.location.name ? ', name=' + message.location.name : ''}]`;
   } else if (message.type === 'interactive' && message.interactive.button_reply) {
     userText = message.interactive.button_reply.title;
   } else if (message.type === 'interactive' && message.interactive.list_reply) {
@@ -258,7 +255,6 @@ export async function handleWhatsAppWebhookPost(context) {
 
 /**
  * POST /api/whatsapp-chat
- * Live AI chat endpoint (used by the WhatsApp QR Bridge & Dashboard Tester)
  */
 export async function handleWhatsAppChatTest(context) {
   const { request, env } = context;
@@ -295,7 +291,7 @@ export async function handleWhatsAppChatTest(context) {
 }
 
 /**
- * Core AI generation using live website data + Gemini
+ * Core AI generation: tries Gemini Interactions API (matching ai-seo.js) -> generateContent -> Rule Engine
  */
 async function generateSalesResponse({ userText, history, customerName, env }) {
   const liveCatalog = await fetchLiveWebsiteCatalog(env);
@@ -304,10 +300,34 @@ async function generateSalesResponse({ userText, history, customerName, env }) {
     : CUSTOMER_SALES_SYSTEM_PROMPT;
 
   if (env && env.GEMINI_API_KEY) {
-    const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash'];
-    for (const modelName of modelsToTry) {
+    // 1. Try Gemini Interactions API (same API configured in this project's ai-seo.js)
+    try {
+      const model = env.GEMINI_MODEL || 'gemini-4-hydrogen';
+      const replyText = await callGeminiInteractionsApi({
+        userText,
+        history,
+        customerName,
+        systemPrompt: fullSystemInstruction,
+        apiKey: env.GEMINI_API_KEY,
+        modelName: model
+      });
+      if (replyText) {
+        return {
+          reply: replyText,
+          mode: 'gemini_interactions',
+          model,
+          liveCatalogLoaded: Boolean(liveCatalog),
+          isBookingConfirmed: isBookingVoucher(replyText)
+        };
+      }
+    } catch (err) {
+      console.error('Gemini Interactions API failed:', err);
+    }
+
+    // 2. Fallback to standard generateContent API
+    for (const modelName of ['gemini-2.5-flash', 'gemini-2.0-flash']) {
       try {
-        const geminiReply = await callGeminiApi({
+        const geminiReply = await callGeminiGenerateContent({
           userText,
           history,
           customerName,
@@ -315,15 +335,13 @@ async function generateSalesResponse({ userText, history, customerName, env }) {
           apiKey: env.GEMINI_API_KEY,
           modelName
         });
-
         if (geminiReply) {
-          const isBooking = geminiReply.includes('HST-') || geminiReply.includes('تأكيد الحجز') || geminiReply.includes('Booking Confirmation');
           return {
             reply: geminiReply,
             mode: 'gemini',
             model: modelName,
             liveCatalogLoaded: Boolean(liveCatalog),
-            isBookingConfirmed: isBooking
+            isBookingConfirmed: isBookingVoucher(geminiReply)
           };
         }
       } catch (err) {
@@ -332,7 +350,8 @@ async function generateSalesResponse({ userText, history, customerName, env }) {
     }
   }
 
-  const fallback = runRuleBasedSalesEngine(userText, customerName);
+  // 3. Multilingual Rule-Based Fallback Engine (strictly checks & confirms all 6 items)
+  const fallback = runRuleBasedSalesEngine(userText, history, customerName);
   return {
     reply: fallback.text,
     mode: 'rule_engine',
@@ -342,10 +361,54 @@ async function generateSalesResponse({ userText, history, customerName, env }) {
   };
 }
 
+function isBookingVoucher(text) {
+  return text.includes('HST-') || text.includes('تأكيد الحجز') || text.includes('Booking Confirmation');
+}
+
 /**
- * Call Gemini API using Generative Language endpoint
+ * Call Gemini Interactions API (v1beta/interactions)
  */
-async function callGeminiApi({ userText, history, customerName, systemPrompt, apiKey, modelName }) {
+async function callGeminiInteractionsApi({ userText, history, customerName, systemPrompt, apiKey, modelName }) {
+  const historyBlock = history.length > 0
+    ? '\n\n=== CONVERSATION SO FAR ===\n' + history.map(h => `${h.role === 'assistant' ? 'Captain Noor' : 'Customer'}: ${h.content}`).join('\n')
+    : '';
+
+  const prompt = `${systemPrompt}${historyBlock}\n\n=== NEW MESSAGE FROM CUSTOMER (${customerName}) ===\n${userText}\n\nRespond directly as Captain Noor in the customer's exact language:`;
+
+  const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey,
+      'Api-Revision': '2026-05-20'
+    },
+    body: JSON.stringify({
+      model: modelName,
+      input: prompt
+    })
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Interactions API Error ${res.status}: ${errText}`);
+  }
+
+  const data = await res.json();
+  if (Array.isArray(data.steps)) {
+    for (const step of data.steps) {
+      if (step.type === 'model_output' && Array.isArray(step.content)) {
+        const txtPart = step.content.find(c => c.type === 'text' && c.text);
+        if (txtPart) return txtPart.text.trim();
+      }
+    }
+  }
+  return null;
+}
+
+/**
+ * Call standard Gemini generateContent API
+ */
+async function callGeminiGenerateContent({ userText, history, customerName, systemPrompt, apiKey, modelName }) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
 
   const contents = [];
@@ -355,7 +418,6 @@ async function callGeminiApi({ userText, history, customerName, systemPrompt, ap
       parts: [{ text: item.content }]
     });
   }
-
   contents.push({
     role: 'user',
     parts: [{ text: `[Customer Name: ${customerName}]\n${userText}` }]
@@ -365,14 +427,9 @@ async function callGeminiApi({ userText, history, customerName, systemPrompt, ap
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      systemInstruction: {
-        parts: [{ text: systemPrompt }]
-      },
+      systemInstruction: { parts: [{ text: systemPrompt }] },
       contents,
-      generationConfig: {
-        temperature: 0.65,
-        maxOutputTokens: 850
-      }
+      generationConfig: { temperature: 0.65, maxOutputTokens: 850 }
     })
   });
 
@@ -387,41 +444,115 @@ async function callGeminiApi({ userText, history, customerName, systemPrompt, ap
 }
 
 /**
- * Rule-Based Fallback Engine (if Gemini API is unavailable)
+ * Smart Multilingual Rule-Based Fallback Engine (Strictly audits the 6 booking items)
  */
-function runRuleBasedSalesEngine(text, name) {
-  const lower = text.toLowerCase();
-  const isArabic = /[\u0600-\u06FF]/.test(text);
+function runRuleBasedSalesEngine(text, history, name) {
+  const combined = [...history.map(h => h.content), text].join(' \n ');
+  const lower = combined.toLowerCase();
 
-  if (isArabic) {
-    if (lower.includes('أورانج') || lower.includes('اورانج') || lower.includes('orange')) {
-      return {
-        text: `أهلاً بك يا ${name}! 🏝️✨\n\n*رحلة جزيرة أورانج باي (مالديف مصر)* من أجمل رحلاتنا البحرية!\n\n• السعر: *€30 للكبير* | *€15 للطفل (5-11 سنة)* | الرضع مجاناً.\n• المدة: يوم كامل (8:00 ص – 4:30 ع) شامل الغداء والمشروبات ومعدات السنوركلينج والتوصيل من الغردقة.\n• الدفع عند الوصول كاش بدون مقدم!\n\nكم عدد الأفراد وما هو فندق الإقامة وتاريخ الرحلة المناسب لكم؟`,
-        isBooking: false
-      };
-    }
-    if (lower.includes('دلافين') || lower.includes('دلفين') || lower.includes('dolphin')) {
-      return {
-        text: `أهلاً بك يا ${name}! 🐬🌊\n\n*مغامرة بيت الدلافين (Dolphin House)* تجربة رائعة للسباحة مع الدلافين في محميتها الطبيعية!\n\n• السعر: *€25 للكبير* | *€13 للطفل* | الرضع مجاناً.\n• المدة: 8:30 ص – 3:30 ع شامل الغداء والمشروبات والمعدات والتوصيل.\n\nما هو التاريخ المناسب لكم وعدد الأفراد؟`,
-        isBooking: false
-      };
-    }
-    if (lower.includes('حجز') || lower.includes('احجز') || lower.includes('book')) {
-      return {
-        text: `يسعدنا جداً تأكيد حجزك يا ${name}! ⛵🎉\n\nلتسجيل الحجز فوراً، يرجى إرسال:\n1. اسم الرحلة\n2. التاريخ\n3. عدد البالغين والأطفال\n4. اسم الفندق ورقم الغرفة\n\nوالدفع كاش يوم الرحلة بدون مقدم!`,
-        isBooking: true
-      };
-    }
-    return {
-      text: `أهلاً بك يا ${name} في *Hurghada Sea Tours*! ⛵🌊\n\nيسعدنا مساعدتك في حجز رحلتك البحرية في الغردقة (أورانج باي €30، هولا هولا €32، بيت الدلافين €25، سنوركلينج الشعاب €35، الغواصة €20، أو يخت خاص من €150).\n\nالدفع عند الوصول وبدون مقدم! أي رحلة تفضل معرفة تفاصيلها؟`,
-      isBooking: false
-    };
+  // Detect Language from latest message (or combined)
+  const lang = detectLanguage(text);
+
+  // Audit what was sent so far (from website prefill or customer)
+  const detectedTour = detectTour(lower);
+  const hasAdults = /\b(\d+)\s*(adult|adults|erwachsene|взрослых|dorosłych|بالغ|كبار|فرد|افراد|أفراد|شخص|اشخاص)/i.test(combined);
+  const hasKids = /\b(\d+)\s*(child|children|kid|kids|kinder|детей|dzieci|طفل|اطفال|أطفال)/i.test(combined) || /no kids|without kids|بدون اطفال|بدون أطفال/i.test(combined);
+  const hasAges = /\b(age|ages|years|jahre|лет|lat|سن|سنة|سنين|عمر|أعمار)\b/i.test(combined) || /no kids|بدون اطفال|بدون أطفال/i.test(combined);
+  const hasHotelOrArea = /\b(hotel|resort|makadi|gouna|sahl|hasheesh|soma|safaga|ahyaa|mamsha|dahar|marina|steigenberger|hilton|sunrise|albatros|فندق|مكادي|الجونة|سهل حشيش|سوما|سفاجا|الأحياء|الممشى|الدهار|مارينا)\b/i.test(combined);
+  const hasLocation = /location pin|gps|maps\.google|goo\.gl|lat=|room\s*\d+|غرفة\s*\d+|لوكيشن|موقع الفندق/i.test(combined);
+  const hasDate = /\b(today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|اليوم|بكرة|غدا|غداً|السبت|الأحد|الاحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|\d{1,2}[\/\-]\d{1,2})\b/i.test(combined);
+
+  if (lang === 'ar') {
+    const confirmed = [];
+    const missing = [];
+
+    confirmed.push(`✅ اللغة: العربية`);
+    if (detectedTour) confirmed.push(`✅ الرحلة: ${detectedTour.ar} (${detectedTour.price})`);
+    else missing.push(`❓ اسم الرحلة المطلوبة (مثلاً: أورانج باي €30، بيت الدلافين €25، هولا هولا €32، الغواصة €20)`);
+
+    if (hasDate) confirmed.push(`✅ التاريخ: تم استلام الموعد`);
+    else missing.push(`❓ تاريخ ويوم الرحلة المطلوب`);
+
+    if (hasAdults) confirmed.push(`✅ عدد البالغين: تم تسجيله`);
+    else missing.push(`❓ عدد الأفراد البالغين`);
+
+    if (hasKids && hasAges) confirmed.push(`✅ الأطفال وأعمارهم: تم تسجيلهم`);
+    else if (hasKids) missing.push(`❓ أعمار الأطفال (لأن أقل من 5 سنوات مجاناً و 5-11 سنة بنصف السعر)`);
+    else missing.push(`❓ هل معكم أطفال؟ (وإذا نعم، كم عددهم وأعمارهم)`);
+
+    if (hasHotelOrArea) confirmed.push(`✅ المنطقة / الفندق: تم استلامه`);
+    else missing.push(`❓ اسم الفندق أو المنطقة (الغردقة / مكادي / الجونة / سهل حشيش)`);
+
+    if (hasLocation) confirmed.push(`✅ اللوكيشن / رقم الغرفة: تم استلامه`);
+    else missing.push(`❓ اللوكيشن (Pin الموقع) أو رقم الغرفة لتأكيد موعد سيارة التوصيل`);
+
+    const msg = [
+      `أهلاً بك يا ${name} في *Hurghada Sea Tours*! ⛵✨`,
+      ``,
+      `📋 *مراجعة البيانات المستلمة:*`,
+      ...confirmed,
+      ...(missing.length > 0 ? [``, `📝 *يرجى تأكيد أو استكمال البيانات الناقصة التالية:*`, ...missing] : [``, `🎉 *جميع بياناتكم مكتملة!* جاري تجهيز قسيمة الحجز النهائية والدفع كاش يوم الرحلة بدون أي مقدم.`])
+    ].join('\n');
+
+    return { text: msg, isBooking: missing.length === 0 };
   }
 
+  // English / DE / RU / PL structured audit fallback
+  const confirmed = [`✅ Language: ${lang.toUpperCase()}`];
+  const missing = [];
+
+  if (detectedTour) confirmed.push(`✅ Tour: ${detectedTour.en} (${detectedTour.price})`);
+  else missing.push(`❓ Which tour you prefer (Orange Bay €30, Dolphin House €25, Hula Hula €32, Semi-Submarine €20)`);
+
+  if (hasDate) confirmed.push(`✅ Date: Received`);
+  else missing.push(`❓ Preferred date`);
+
+  if (hasAdults) confirmed.push(`✅ Adults count: Received`);
+  else missing.push(`❓ Number of adults`);
+
+  if (hasKids && hasAges) confirmed.push(`✅ Children & ages: Received`);
+  else missing.push(`❓ Number of children & their ages (under 5 Free, 5–11 half price)`);
+
+  if (hasHotelOrArea) confirmed.push(`✅ Hotel / Area: Received`);
+  else missing.push(`❓ Hotel name & pickup area`);
+
+  if (hasLocation) confirmed.push(`✅ Location / Room #: Received`);
+  else missing.push(`❓ WhatsApp Location pin or Room number for pickup`);
+
   return {
-    text: `Hello ${name}! Welcome to *Hurghada Sea Tours* ⛵🌊\n\nWe offer Hurghada's best sea trips with Pay on Arrival & Free Hurghada hotel pickup:\n• 🏝️ Orange Bay Island: €30\n• 🐬 Dolphin House: €25\n• 🌺 Hula Hula Island: €32\n• 🐠 Semi-Submarine: €20\n• 🛥️ Private Yacht: From €150\n\nWhich tour would you like to know more about?`,
-    isBooking: false
+    text: `Hello ${name}! Welcome to *Hurghada Sea Tours* ⛵✨\n\n📋 *Confirmed from your request:*\n${confirmed.join('\n')}${missing.length ? `\n\n📝 *Please confirm the missing details:*\n${missing.join('\n')}` : `\n\n🎉 *All details confirmed!* Pay on arrival in cash, zero deposit required.`}`,
+    isBooking: missing.length === 0
   };
+}
+
+function detectLanguage(text) {
+  if (/[\u0600-\u06FF]/.test(text)) return 'ar';
+  if (/[\u0400-\u04FF]/.test(text)) return 'ru';
+  if (/\b(hallo|guten|ausflug|buchen|bitte|danke|erwachsene|kinder)\b/i.test(text)) return 'de';
+  if (/\b(cześć|dzien dobry|wycieczka|rezerwacja|proszę|dziękuję|dzieci)\b/i.test(text)) return 'pl';
+  return 'en';
+}
+
+function detectTour(lower) {
+  if (lower.includes('orange') || lower.includes('أورانج') || lower.includes('اورانج') || lower.includes('оранж')) {
+    return { en: 'Orange Bay Island', ar: 'جزيرة أورانج باي', price: '€30' };
+  }
+  if (lower.includes('hula') || lower.includes('هولا') || lower.includes('хула')) {
+    return { en: 'Hula Hula Island', ar: 'جزيرة هولا هولا', price: '€32' };
+  }
+  if (lower.includes('dolphin') || lower.includes('دلافين') || lower.includes('دلفين') || lower.includes('дельфин')) {
+    return { en: 'Dolphin House', ar: 'بيت الدلافين', price: '€25' };
+  }
+  if (lower.includes('coral') || lower.includes('reef') || lower.includes('شعاب') || lower.includes('محميات')) {
+    return { en: 'Coral Reef Sanctuary', ar: 'سنوركلينج المحميات المرجانية', price: '€35' };
+  }
+  if (lower.includes('submarine') || lower.includes('غواصة') || lower.includes('سبمارين') || lower.includes('батискаф')) {
+    return { en: 'Semi-Submarine', ar: 'الغواصة شبه الغاطسة', price: '€20' };
+  }
+  if (lower.includes('private') || lower.includes('yacht') || lower.includes('يخت') || lower.includes('خاص')) {
+    return { en: 'VIP Private Yacht', ar: 'يخت خاص VIP', price: 'From €150' };
+  }
+  return null;
 }
 
 /**
