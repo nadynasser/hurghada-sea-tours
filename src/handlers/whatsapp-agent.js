@@ -28,8 +28,11 @@ CRITICAL RULES — FOLLOW EVERY SINGLE TIME:
    ① Tour / الرحلة (Which excursion?)
    ② Preferred Date / التاريخ (Which day?)
    ③ Adults Count / عدد البالغين
-   ④ Children Count & Exact Ages / عدد الأطفال وأعمارهم (Important: under 5 = Free, 5–11 = 50% child rate, 12+ = adult rate — if they have no children, confirm 0 children)
-   ⑤ Pickup Area / Hotel Name / المكان أو الفندق (Needed to calculate transfer fee from live website zones: Hurghada City €0, Al Ahyaa +€2, Sahl Hasheesh/Makadi/El Gouna +€5, Soma Bay/Safaga +€7)
+   ④ Children Count & Exact Ages / عدد الأطفال وأعمارهم:
+      - ALWAYS read children count carefully from lines like "👥 Guests: 2 Adults, 1 Child", "👥 عدد الأفراد: 2 بالغين، 1 طفل", "👥 Personen: 2 Erwachsene, 1 Kind", "👥 Гости: ...", "👥 Uczestnicy: ...", or any mention of kids/children/babies/infants.
+      - If children count IS provided WITHOUT ages, confirm the count (e.g. "✅ Children: 1 child") and ask ONLY for their exact age(s) ("❓ Child's age? Under 5 = Free, 5–11 = 50%, 12+ = adult rate").
+      - If both count and ages are provided, mark ✅ Children & ages. If no children are mentioned, ask if any children are joining.
+   ⑤ Pickup Area / Hotel Name / المكان أو الفندق (Note: IGNORE placeholder text like "(I will send my hotel / live location here 📎)" or "(سأرسل لكم اسم الفندق أو اللوكيشن هنا 📎)" — that means hotel & location are NOT provided yet!)
    ⑥ Exact Location / GPS Pin or Room Number / اللوكيشن أو رقم الغرفة للتوصيل
 
    HOW TO RESPOND:
@@ -447,20 +450,30 @@ async function callGeminiGenerateContent({ userText, history, customerName, syst
  * Smart Multilingual Rule-Based Fallback Engine (Strictly audits the 6 booking items)
  */
 function runRuleBasedSalesEngine(text, history, name) {
-  const combined = [...history.map(h => h.content), text].join(' \n ');
+  const combinedRaw = [...history.map(h => h.content), text].join(' \n ');
+  // Strip website placeholder hints so they don't falsely count as provided hotel/location
+  const combined = combinedRaw
+    .replace(/\(سأرسل لكم[^)]*\)/gi, '')
+    .replace(/\(I will send[^)]*\)/gi, '')
+    .replace(/\(Ich sende[^)]*\)/gi, '')
+    .replace(/\(Я отправлю[^)]*\)/gi, '')
+    .replace(/\(Wyślę nazwę[^)]*\)/gi, '');
   const lower = combined.toLowerCase();
 
-  // Detect Language from latest message (or combined)
+  // Detect Language from latest message
   const lang = detectLanguage(text);
 
   // Audit what was sent so far (from website prefill or customer)
   const detectedTour = detectTour(lower);
-  const hasAdults = /\b(\d+)\s*(adult|adults|erwachsene|взрослых|dorosłych|بالغ|كبار|فرد|افراد|أفراد|شخص|اشخاص)/i.test(combined);
-  const hasKids = /\b(\d+)\s*(child|children|kid|kids|kinder|детей|dzieci|طفل|اطفال|أطفال)/i.test(combined) || /no kids|without kids|بدون اطفال|بدون أطفال/i.test(combined);
-  const hasAges = /\b(age|ages|years|jahre|лет|lat|سن|سنة|سنين|عمر|أعمار)\b/i.test(combined) || /no kids|بدون اطفال|بدون أطفال/i.test(combined);
-  const hasHotelOrArea = /\b(hotel|resort|makadi|gouna|sahl|hasheesh|soma|safaga|ahyaa|mamsha|dahar|marina|steigenberger|hilton|sunrise|albatros|فندق|مكادي|الجونة|سهل حشيش|سوما|سفاجا|الأحياء|الممشى|الدهار|مارينا)\b/i.test(combined);
-  const hasLocation = /location pin|gps|maps\.google|goo\.gl|lat=|room\s*\d+|غرفة\s*\d+|لوكيشن|موقع الفندق/i.test(combined);
-  const hasDate = /\b(today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|اليوم|بكرة|غدا|غداً|السبت|الأحد|الاحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|\d{1,2}[\/\-]\d{1,2})\b/i.test(combined);
+  const hasAdults = /(\d+)\s*(adult|adults|erwachsene|взрослых|взрослый|dorosłych|dorośli|بالغ|بالغين|كبار|فرد|افراد|أفراد|شخص|اشخاص)/i.test(combined);
+  const kidsMatch = combined.match(/(\d+)\s*(child|children|kid|kids|kind|kinder|ребёнок|ребенок|детей|ребенка|dziecko|dzieci|طفل|أطفال|اطفال)/i);
+  const hasNoKids = /(no kids|no children|0 child|0 kids|ohne kinder|keine kinder|без детей|brak dzieci|بدون اطفال|بدون أطفال|مفيش اطفال|لا يوجد اطفال)/i.test(combined);
+  const hasKidsWords = /(طفلين|أطفال|اطفال|children|kids|kinder|детей|dzieci)/i.test(combined);
+  const hasKids = Boolean(kidsMatch || hasNoKids || hasKidsWords);
+  const hasAges = hasNoKids || /(\d+\s*(yr|yrs|year|years|yo|jahre|лет|год|года|lat|lata|سنة|سنين|سنوات|عام))|\b(age|ages|alter|возраст|wiek|عمر|أعمار|اعمار|سن)\b/i.test(combined);
+  const hasHotelOrArea = /(makadi|gouna|sahl|hasheesh|soma|safaga|ahyaa|mamsha|dahar|marina|steigenberger|hilton|sunrise|albatros|rixos|jaz|pickalbatros|titanic|مكادي|الجونة|سهل حشيش|سوما|سفاجا|الأحياء|الممشى|الدهار|مارينا|فندق\s+[^\s(،\n]{2,}|hotel\s*:\s*[^\s(,\n]{2,})/i.test(combined);
+  const hasLocation = /location pin|gps|maps\.google|goo\.gl|lat=|room\s*#?\s*\d+|غرفة\s*\d+/i.test(combined);
+  const hasDate = /(\d{4}-\d{2}-\d{2}|\d{1,2}[\/\-]\d{1,2})|\b(today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|heute|morgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|اليوم|بكرة|غدا|غداً|السبت|الأحد|الاحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة)\b/i.test(combined);
 
   if (lang === 'ar') {
     const confirmed = [];
@@ -476,8 +489,12 @@ function runRuleBasedSalesEngine(text, history, name) {
     if (hasAdults) confirmed.push(`✅ عدد البالغين: تم تسجيله`);
     else missing.push(`❓ عدد الأفراد البالغين`);
 
-    if (hasKids && hasAges) confirmed.push(`✅ الأطفال وأعمارهم: تم تسجيلهم`);
-    else if (hasKids) missing.push(`❓ أعمار الأطفال (لأن أقل من 5 سنوات مجاناً و 5-11 سنة بنصف السعر)`);
+    if (hasNoKids) confirmed.push(`✅ الأطفال: لا يوجد (0 أطفال)`);
+    else if (hasKids && hasAges) confirmed.push(`✅ الأطفال وأعمارهم: تم تسجيلهم${kidsMatch ? ' (' + kidsMatch[1] + ')' : ''}`);
+    else if (hasKids) {
+      confirmed.push(`✅ عدد الأطفال: ${kidsMatch ? kidsMatch[1] : 'تم استلامه'}`);
+      missing.push(`❓ أعمار الأطفال (لأن أقل من 5 سنوات مجاناً و 5-11 سنة بنصف السعر)`);
+    }
     else missing.push(`❓ هل معكم أطفال؟ (وإذا نعم، كم عددهم وأعمارهم)`);
 
     if (hasHotelOrArea) confirmed.push(`✅ المنطقة / الفندق: تم استلامه`);
@@ -594,8 +611,12 @@ function runRuleBasedSalesEngine(text, history, name) {
   if (hasAdults) confirmed.push(t.adultsOk);
   else missing.push(t.adultsAsk);
 
-  if (hasKids && hasAges) confirmed.push(t.kidsOk);
-  else if (hasKids) missing.push(t.kidsAgeAsk);
+  if (hasNoKids) confirmed.push(`✅ Children: 0`);
+  else if (hasKids && hasAges) confirmed.push(t.kidsOk);
+  else if (hasKids) {
+    confirmed.push(`✅ Children count: ${kidsMatch ? kidsMatch[1] : 'Received'}`);
+    missing.push(t.kidsAgeAsk);
+  }
   else missing.push(t.kidsAsk);
 
   if (hasHotelOrArea) confirmed.push(t.hotelOk);
