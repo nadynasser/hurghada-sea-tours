@@ -497,30 +497,115 @@ function runRuleBasedSalesEngine(text, history, name) {
     return { text: msg, isBooking: missing.length === 0 };
   }
 
-  // English / DE / RU / PL structured audit fallback
-  const confirmed = [`✅ Language: ${lang.toUpperCase()}`];
+  // Localized templates for DE, RU, PL, EN
+  const i18n = {
+    de: {
+      greet: `Hallo ${name}! Willkommen bei *Hurghada Sea Tours* ⛵✨`,
+      confirmedTitle: `📋 *Bestätigte Angaben aus Ihrer Anfrage:*`,
+      missingTitle: `📝 *Bitte bestätigen Sie noch die fehlenden Angaben:*`,
+      allDone: `🎉 *Alle Angaben sind vollständig!* Bezahlung erst am Ausflugstag in bar — keine Anzahlung nötig.`,
+      langLabel: `✅ Sprache: Deutsch`,
+      tourOk: (t) => `✅ Ausflug: ${t.de || t.en} (${t.price})`,
+      tourAsk: `❓ Gewünschter Ausflug (Orange Bay €30, Dolphin House €25, Hula Hula €32, Semi-U-Boot €20)`,
+      dateOk: `✅ Datum: Erhalten`,
+      dateAsk: `❓ Gewünschtes Datum`,
+      adultsOk: `✅ Anzahl Erwachsene: Erhalten`,
+      adultsAsk: `❓ Anzahl der Erwachsenen`,
+      kidsOk: `✅ Kinder & Alter: Erhalten`,
+      kidsAgeAsk: `❓ Alter der Kinder (unter 5 Jahre frei, 5–11 Jahre halber Preis)`,
+      kidsAsk: `❓ Anzahl der Kinder & deren Alter (oder "keine Kinder")`,
+      hotelOk: `✅ Hotel / Abholgebiet: Erhalten`,
+      hotelAsk: `❓ Name Ihres Hotels & Gebiet`,
+      locOk: `✅ Standort / Zimmernummer: Erhalten`,
+      locAsk: `❓ WhatsApp-Standort (Pin) oder Zimmernummer für die Abholung`
+    },
+    ru: {
+      greet: `Здравствуйте, ${name}! Добро пожаловать в *Hurghada Sea Tours* ⛵✨`,
+      confirmedTitle: `📋 *Подтвержденные данные из вашего запроса:*`,
+      missingTitle: `📝 *Пожалуйста, уточните недостающие данные:*`,
+      allDone: `🎉 *Все данные подтверждены!* Оплата наличными в день экскурсии, предоплата не требуется.`,
+      langLabel: `✅ Язык: Русский`,
+      tourOk: (t) => `✅ Экскурсия: ${t.ru || t.en} (${t.price})`,
+      tourAsk: `❓ Желаемая экскурсия (Оранж Бей €30, Дом Дельфинов €25, Хула Хула €32, Батискаф €20)`,
+      dateOk: `✅ Дата: Получена`,
+      dateAsk: `❓ Желаемая дата экскурсии`,
+      adultsOk: `✅ Количество взрослых: Получено`,
+      adultsAsk: `❓ Количество взрослых`,
+      kidsOk: `✅ Дети и возраст: Получены`,
+      kidsAgeAsk: `❓ Возраст детей (до 5 лет бесплатно, 5–11 лет скидка 50%)`,
+      kidsAsk: `❓ Есть ли дети? (Количество и возраст)`,
+      hotelOk: `✅ Отель / Район: Получен`,
+      hotelAsk: `❓ Название вашего отеля и район`,
+      locOk: `✅ Геолокация / Номер комнаты: Получены`,
+      locAsk: `❓ Геолокация в WhatsApp (Pin) или номер комнаты для трансфера`
+    },
+    pl: {
+      greet: `Cześć ${name}! Witamy w *Hurghada Sea Tours* ⛵✨`,
+      confirmedTitle: `📋 *Potwierdzone dane z Twojego zapytania:*`,
+      missingTitle: `📝 *Prosimy o uzupełnienie brakujących informacji:*`,
+      allDone: `🎉 *Wszystkie dane potwierdzone!* Płatność gotówką w dniu wycieczki, bez zaliczki.`,
+      langLabel: `✅ Język: Polski`,
+      tourOk: (t) => `✅ Wycieczka: ${t.pl || t.en} (${t.price})`,
+      tourAsk: `❓ Wybrana wycieczka (Orange Bay €30, Dolphin House €25, Hula Hula €32, Łódź podwodna €20)`,
+      dateOk: `✅ Data: Otrzymana`,
+      dateAsk: `❓ Preferowana data wycieczki`,
+      adultsOk: `✅ Liczba dorosłych: Otrzymana`,
+      adultsAsk: `❓ Liczba osób dorosłych`,
+      kidsOk: `✅ Dzieci i wiek: Otrzymane`,
+      kidsAgeAsk: `❓ Wiek dzieci (poniżej 5 lat gratis, 5–11 lat połowa ceny)`,
+      kidsAsk: `❓ Liczba dzieci i ich wiek (lub "brak dzieci")`,
+      hotelOk: `✅ Hotel / Okolica: Otrzymane`,
+      hotelAsk: `❓ Nazwa hotelu i miejscowość`,
+      locOk: `✅ Lokalizacja / Numer pokoju: Otrzymane`,
+      locAsk: `❓ Pinezka lokalizacji WhatsApp lub numer pokoju do odbioru`
+    },
+    en: {
+      greet: `Hello ${name}! Welcome to *Hurghada Sea Tours* ⛵✨`,
+      confirmedTitle: `📋 *Confirmed from your request:*`,
+      missingTitle: `📝 *Please confirm the missing details:*`,
+      allDone: `🎉 *All details confirmed!* Pay on arrival in cash, zero deposit required.`,
+      langLabel: `✅ Language: English`,
+      tourOk: (t) => `✅ Tour: ${t.en} (${t.price})`,
+      tourAsk: `❓ Which tour you prefer (Orange Bay €30, Dolphin House €25, Hula Hula €32, Semi-Submarine €20)`,
+      dateOk: `✅ Date: Received`,
+      dateAsk: `❓ Preferred date`,
+      adultsOk: `✅ Adults count: Received`,
+      adultsAsk: `❓ Number of adults`,
+      kidsOk: `✅ Children & ages: Received`,
+      kidsAgeAsk: `❓ Ages of children (under 5 Free, 5–11 half price)`,
+      kidsAsk: `❓ Number of children & their ages`,
+      hotelOk: `✅ Hotel / Area: Received`,
+      hotelAsk: `❓ Hotel name & pickup area`,
+      locOk: `✅ Location / Room #: Received`,
+      locAsk: `❓ WhatsApp Location pin or Room number for pickup`
+    }
+  };
+
+  const t = i18n[lang] || i18n.en;
+  const confirmed = [t.langLabel];
   const missing = [];
 
-  if (detectedTour) confirmed.push(`✅ Tour: ${detectedTour.en} (${detectedTour.price})`);
-  else missing.push(`❓ Which tour you prefer (Orange Bay €30, Dolphin House €25, Hula Hula €32, Semi-Submarine €20)`);
+  if (detectedTour) confirmed.push(t.tourOk(detectedTour));
+  else missing.push(t.tourAsk);
 
-  if (hasDate) confirmed.push(`✅ Date: Received`);
-  else missing.push(`❓ Preferred date`);
+  if (hasDate) confirmed.push(t.dateOk);
+  else missing.push(t.dateAsk);
 
-  if (hasAdults) confirmed.push(`✅ Adults count: Received`);
-  else missing.push(`❓ Number of adults`);
+  if (hasAdults) confirmed.push(t.adultsOk);
+  else missing.push(t.adultsAsk);
 
-  if (hasKids && hasAges) confirmed.push(`✅ Children & ages: Received`);
-  else missing.push(`❓ Number of children & their ages (under 5 Free, 5–11 half price)`);
+  if (hasKids && hasAges) confirmed.push(t.kidsOk);
+  else if (hasKids) missing.push(t.kidsAgeAsk);
+  else missing.push(t.kidsAsk);
 
-  if (hasHotelOrArea) confirmed.push(`✅ Hotel / Area: Received`);
-  else missing.push(`❓ Hotel name & pickup area`);
+  if (hasHotelOrArea) confirmed.push(t.hotelOk);
+  else missing.push(t.hotelAsk);
 
-  if (hasLocation) confirmed.push(`✅ Location / Room #: Received`);
-  else missing.push(`❓ WhatsApp Location pin or Room number for pickup`);
+  if (hasLocation) confirmed.push(t.locOk);
+  else missing.push(t.locAsk);
 
   return {
-    text: `Hello ${name}! Welcome to *Hurghada Sea Tours* ⛵✨\n\n📋 *Confirmed from your request:*\n${confirmed.join('\n')}${missing.length ? `\n\n📝 *Please confirm the missing details:*\n${missing.join('\n')}` : `\n\n🎉 *All details confirmed!* Pay on arrival in cash, zero deposit required.`}`,
+    text: `${t.greet}\n\n${t.confirmedTitle}\n${confirmed.join('\n')}${missing.length ? `\n\n${t.missingTitle}\n${missing.join('\n')}` : `\n\n${t.allDone}`}`,
     isBooking: missing.length === 0
   };
 }
