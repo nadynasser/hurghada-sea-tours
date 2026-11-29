@@ -9,6 +9,11 @@ import {
 } from './handlers/settings.js';
 import { handleGetArticles, handleSaveArticles, handlePublishArticle } from './handlers/articles.js';
 import { handleAiSeo } from './handlers/ai-seo.js';
+import {
+  handleWhatsAppWebhookGet,
+  handleWhatsAppWebhookPost,
+  handleWhatsAppChatTest
+} from './handlers/whatsapp-agent.js';
 
 const ROUTES = {
   'GET /api/status': handleStatus,
@@ -21,7 +26,10 @@ const ROUTES = {
   'GET /api/articles': handleGetArticles,
   'POST /api/articles': handleSaveArticles,
   'POST /api/publish-article': handlePublishArticle,
-  'POST /api/ai-seo': handleAiSeo
+  'POST /api/ai-seo': handleAiSeo,
+  'GET /api/whatsapp-webhook': handleWhatsAppWebhookGet,
+  'POST /api/whatsapp-webhook': handleWhatsAppWebhookPost,
+  'POST /api/whatsapp-chat': handleWhatsAppChatTest
 };
 
 const CANONICAL_HOST = 'hurghadaseatours.com';
