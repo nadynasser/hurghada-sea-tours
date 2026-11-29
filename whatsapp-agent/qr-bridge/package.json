@@ -1,0 +1,15 @@
+{
+  "name": "hurghada-whatsapp-qr-bridge",
+  "version": "1.0.0",
+  "description": "Free WhatsApp QR-Code Bridge connecting Hurghada Sea Tours AI Sales Agent to any WhatsApp number",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.9",
+    "pino": "^9.5.0",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

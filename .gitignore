@@ -12,3 +12,7 @@ desktop.ini
 verify-system.ps1
 test-unit-routing.ps1
 server.ps1
+
+# WhatsApp QR Bridge runtime
+node_modules/
+whatsapp-agent/qr-bridge/auth_info/
