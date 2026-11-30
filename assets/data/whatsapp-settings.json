@@ -52,7 +52,18 @@
     "hula-hula": null,
     "dolphin-house": null,
     "snorkeling-coral-reef": null,
-    "semi-submarine": null
+    "semi-submarine": null,
+    "scuba-diving": null,
+    "paradise-island": null,
+    "private-speedboat": "vip_charter",
+    "mahmya-island": "vip_charter",
+    "parasailing-water-sports": null,
+    "sindbad-submarine": null,
+    "fishing-trip": null,
+    "sunset-dinner-cruise": "vip_charter",
+    "eden-island": null,
+    "utopia-island": null,
+    "horse-riding-beach": null
   },
   "messageTemplates": {
     "en": {

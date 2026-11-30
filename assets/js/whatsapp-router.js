@@ -80,6 +80,127 @@
         pl: 'Prywatny jacht i rejsy na wyłączność VIP',
         ar: 'تأجير اليخوت واللانشات السريعة الخاصة VIP'
       }
+    },
+    'scuba-diving': {
+      productId: 'scuba-diving',
+      price: '€45',
+      names: {
+        en: 'Scuba Diving & Intro Dive Day Trip',
+        de: 'Tauchausflug & Schnuppertauchen Rotes Meer',
+        ru: 'Дайвинг в Хургаде: погружения с инструктором',
+        pl: 'Nurkowanie w Hurghadzie: Rejs i nurkowanie z instruktorem',
+        ar: 'رحلة الغوص بالأسطوانات للمبتدئين والمحترفين'
+      }
+    },
+    'paradise-island': {
+      productId: 'paradise-island',
+      price: '€35',
+      names: {
+        en: 'Paradise Island VIP Cruise & Snorkeling',
+        de: 'Paradise Island VIP Schiffsausflug & Schnorcheln',
+        ru: 'Остров Парадайз VIP и снорклинг на яхте',
+        pl: 'Rejs na Wyspę Paradise VIP & Snorkeling',
+        ar: 'رحلة جزيرة بارادايس VIP وسنوركلينج اليخت'
+      }
+    },
+    'private-speedboat': {
+      productId: 'private-speedboat',
+      price: '€130',
+      names: {
+        en: 'Private Speedboat Adventure (Dolphins & Islands)',
+        de: 'Privates Schnellboot Abenteuer (Delfine & Inseln)',
+        ru: 'Индивидуальный скоростной катер (Дельфины и острова)',
+        pl: 'Prywatna motorówka (Delfiny i rajskie wyspy)',
+        ar: 'رحلة اللنش السريع الخاص (الدلافين والجزر)'
+      }
+    },
+    'mahmya-island': {
+      productId: 'mahmya-island',
+      price: '€95',
+      names: {
+        en: 'Mahmya Island Eco-Luxury Day Trip',
+        de: 'Mahmya Island Luxus-Ökoausflug',
+        ru: 'Остров Махмея VIP эко-отдых и снорклинг',
+        pl: 'Wyspa Mahmya: Luksusowy rejs ekologiczny',
+        ar: 'رحلة جزيرة المحمية الفاخرة والاسترخاء VIP'
+      }
+    },
+    'parasailing-water-sports': {
+      productId: 'parasailing-water-sports',
+      price: '€28',
+      names: {
+        en: 'Parasailing & Red Sea Water Sports Combo',
+        de: 'Parasailing & Wassersport-Kombi Rotes Meer',
+        ru: 'Парасейлинг (парашют) и водные развлечения',
+        pl: 'Parasailing (spadochron za motorówką) i sporty wodne',
+        ar: 'باقة الألعاب المائية والبراشوت الطائر (باراسيلينج)'
+      }
+    },
+    'sindbad-submarine': {
+      productId: 'sindbad-submarine',
+      price: '€40',
+      names: {
+        en: 'Sindbad Submarine Underwater Adventure (25m Depth)',
+        de: 'Sindbad U-Boot 25m Tiefe Unterwasser-Abenteuer',
+        ru: 'Настоящая подводная лодка Синдбад (глубина 25м)',
+        pl: 'Prawdziwa łódź podwodna Sindbad (25m głębokości)',
+        ar: 'غواصة السندباد الحقيقية (عمق 25 متراً تحت البحر)'
+      }
+    },
+    'fishing-trip': {
+      productId: 'fishing-trip',
+      price: '€45',
+      names: {
+        en: 'Red Sea Deep Sea Fishing Boat Trip',
+        de: 'Hochseeangeln im Roten Meer Bootsausflug',
+        ru: 'Морская рыбалка в Красном море на катере',
+        pl: 'Wyprawa na ryby: Wędkarstwo morskie w Hurghadzie',
+        ar: 'رحلة صيد الأسماك في البحر الأحمر باليخت'
+      }
+    },
+    'sunset-dinner-cruise': {
+      productId: 'sunset-dinner-cruise',
+      price: '€50',
+      names: {
+        en: 'Romantic Sunset Cruise & Seafood Dinner',
+        de: 'Romantischer Sonnenuntergang-Rejs & Meeresfrüchte-Dinner',
+        ru: 'Романтический круиз на закате с ужином из морепродуктов',
+        pl: 'Romantyczny rejs o zachodzie słońca z kolacją rybną',
+        ar: 'رحلة يخت الغروب الرومانسية مع عشاء مأكولات بحرية'
+      }
+    },
+    'eden-island': {
+      productId: 'eden-island',
+      price: '€42',
+      names: {
+        en: 'Eden Island Boutique Beach & Snorkeling Cruise',
+        de: 'Eden Island Boutique-Strand & Schnorcheln',
+        ru: 'Остров Эден: бутик-пляж и снорклинг',
+        pl: 'Wyspa Eden: Ekskluzywna plaża i snorkeling',
+        ar: 'رحلة جزيرة إيدن أيلاند وسنوركلينج اليخت'
+      }
+    },
+    'utopia-island': {
+      productId: 'utopia-island',
+      price: '€38',
+      names: {
+        en: 'Utopia Island & Glass Boat Safaga Cruise',
+        de: 'Utopia Insel & Glasbodenboot Safaga Ausflug',
+        ru: 'Остров Утопия и коралловые рифы Сафаги',
+        pl: 'Wyspa Utopia & Rejs łodzią ze szklanym dnem Safaga',
+        ar: 'رحلة جزيرة يوتوبيا والشعاب المرجانية بسفاجا'
+      }
+    },
+    'horse-riding-beach': {
+      productId: 'horse-riding-beach',
+      price: '€35',
+      names: {
+        en: 'Beach Horseback Riding & Swimming with Horses',
+        de: 'Strandreiten & Schwimmen mit Pferden im Meer',
+        ru: 'Верховая езда по пляжу и купание с лошадьми в море',
+        pl: 'Jazda konna na plaży i pływanie z końmi w morzu',
+        ar: 'ركوب الخيل على الشاطئ والسباحة بالخيول في البحر'
+      }
     }
   };
   TOUR_CATALOG['coral-reef'] = TOUR_CATALOG['snorkeling-coral-reef'];
@@ -110,7 +231,18 @@
       "hula-hula": null,
       "dolphin-house": null,
       "snorkeling-coral-reef": null,
-      "semi-submarine": null
+      "semi-submarine": null,
+      "scuba-diving": null,
+      "paradise-island": null,
+      "private-speedboat": "vip_charter",
+      "mahmya-island": "vip_charter",
+      "parasailing-water-sports": null,
+      "sindbad-submarine": null,
+      "fishing-trip": null,
+      "sunset-dinner-cruise": "vip_charter",
+      "eden-island": null,
+      "utopia-island": null,
+      "horse-riding-beach": null
     },
     messageTemplates: {
       en: {

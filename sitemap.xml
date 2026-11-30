@@ -480,4 +480,315 @@
     </image:image>
   </url>
 
+  <!-- ======================================================================
+       New Tours Expansion (11 Tours - EN & AR)
+       ====================================================================== -->
+  <!-- Paradise Island VIP -->
+  <url>
+    <loc>https://hurghadaseatours.com/tours/paradise-island</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/paradise-island"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/paradise-island"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/paradise-island"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-paradise-island.jpg</image:loc>
+      <image:title>Paradise Island VIP Beach Relaxation Hurghada</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hurghadaseatours.com/ar/tours/paradise-island</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/paradise-island"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/paradise-island"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/paradise-island"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-paradise-island.jpg</image:loc>
+      <image:title>رحلة جزيرة بارادايس VIP وسنوركلينج اليخت الغردقة</image:title>
+    </image:image>
+  </url>
+
+  <!-- Scuba Diving & Intro Dive -->
+  <url>
+    <loc>https://hurghadaseatours.com/tours/scuba-diving</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/scuba-diving"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/scuba-diving"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/scuba-diving"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-scuba-diving.jpg</image:loc>
+      <image:title>Scuba Diving and Intro Dive Experience Hurghada</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hurghadaseatours.com/ar/tours/scuba-diving</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/scuba-diving"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/scuba-diving"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/scuba-diving"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-scuba-diving.jpg</image:loc>
+      <image:title>رحلة الغوص بالأسطوانات إنترو دايسكفري الغردقة</image:title>
+    </image:image>
+  </url>
+
+  <!-- Private Speedboat Adventure -->
+  <url>
+    <loc>https://hurghadaseatours.com/tours/private-speedboat</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/private-speedboat"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/private-speedboat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/private-speedboat"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-private-speedboat.jpg</image:loc>
+      <image:title>Private Speedboat Adventure Hurghada</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hurghadaseatours.com/ar/tours/private-speedboat</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/private-speedboat"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/private-speedboat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/private-speedboat"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-private-speedboat.jpg</image:loc>
+      <image:title>رحلة لانش سريع خاص سبيد بوت والدلافين الغردقة</image:title>
+    </image:image>
+  </url>
+
+  <!-- Mahmya Island Eco-Luxury -->
+  <url>
+    <loc>https://hurghadaseatours.com/tours/mahmya-island</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/mahmya-island"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/mahmya-island"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/mahmya-island"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-mahmya-island.jpg</image:loc>
+      <image:title>Mahmya Island Eco-Luxury Beach Hurghada</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hurghadaseatours.com/ar/tours/mahmya-island</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/mahmya-island"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/mahmya-island"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/mahmya-island"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-mahmya-island.jpg</image:loc>
+      <image:title>رحلة جزيرة المحمية الفاخرة وسنوركلينج الغردقة</image:title>
+    </image:image>
+  </url>
+
+  <!-- Parasailing & Water Sports Combo -->
+  <url>
+    <loc>https://hurghadaseatours.com/tours/parasailing-water-sports</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/parasailing-water-sports"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/parasailing-water-sports"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/parasailing-water-sports"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-parasailing.jpg</image:loc>
+      <image:title>Parasailing and Water Sports Adventure Hurghada</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hurghadaseatours.com/ar/tours/parasailing-water-sports</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/parasailing-water-sports"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/parasailing-water-sports"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/parasailing-water-sports"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-parasailing.jpg</image:loc>
+      <image:title>مغامرة البراشوت المائي براسيلينج والألعاب المائية الغردقة</image:title>
+    </image:image>
+  </url>
+
+  <!-- Sindbad Real Submarine 25m Underwater -->
+  <url>
+    <loc>https://hurghadaseatours.com/tours/sindbad-submarine</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/sindbad-submarine"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/sindbad-submarine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/sindbad-submarine"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-sindbad-submarine.jpg</image:loc>
+      <image:title>Sindbad Real Submarine 25m Underwater Hurghada</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hurghadaseatours.com/ar/tours/sindbad-submarine</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/sindbad-submarine"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/sindbad-submarine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/sindbad-submarine"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-sindbad-submarine.jpg</image:loc>
+      <image:title>غواصة سندباد الحقيقية بعمق 25 مترا الغردقة</image:title>
+    </image:image>
+  </url>
+
+  <!-- Deep Sea Fishing Boat Trip -->
+  <url>
+    <loc>https://hurghadaseatours.com/tours/fishing-trip</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/fishing-trip"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/fishing-trip"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/fishing-trip"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-fishing-trip.jpg</image:loc>
+      <image:title>Deep Sea Fishing Boat Trip Hurghada</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hurghadaseatours.com/ar/tours/fishing-trip</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/fishing-trip"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/fishing-trip"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/fishing-trip"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-fishing-trip.jpg</image:loc>
+      <image:title>رحلة صيد السمك باليخت في أعماق البحر الغردقة</image:title>
+    </image:image>
+  </url>
+
+  <!-- Sunset Cruise & Seafood Dinner -->
+  <url>
+    <loc>https://hurghadaseatours.com/tours/sunset-dinner-cruise</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/sunset-dinner-cruise"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/sunset-dinner-cruise"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/sunset-dinner-cruise"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-sunset-dinner.jpg</image:loc>
+      <image:title>Sunset Cruise and Seafood Dinner Hurghada</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hurghadaseatours.com/ar/tours/sunset-dinner-cruise</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/sunset-dinner-cruise"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/sunset-dinner-cruise"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/sunset-dinner-cruise"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-sunset-dinner.jpg</image:loc>
+      <image:title>رحلة غروب الشمس وعشاء سي فود فاخر باليخت الغردقة</image:title>
+    </image:image>
+  </url>
+
+  <!-- Eden Island Boutique Beach -->
+  <url>
+    <loc>https://hurghadaseatours.com/tours/eden-island</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/eden-island"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/eden-island"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/eden-island"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-eden-island.jpg</image:loc>
+      <image:title>Eden Island Boutique Beach Hurghada</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hurghadaseatours.com/ar/tours/eden-island</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/eden-island"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/eden-island"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/eden-island"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-eden-island.jpg</image:loc>
+      <image:title>رحلة شاطئ إيدن أيلاند البوتيك وسنوركلينج الغردقة</image:title>
+    </image:image>
+  </url>
+
+  <!-- Utopia Island & Glass Boat Safaga -->
+  <url>
+    <loc>https://hurghadaseatours.com/tours/utopia-island</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/utopia-island"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/utopia-island"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/utopia-island"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-utopia-island.jpg</image:loc>
+      <image:title>Utopia Island and Glass Boat Safaga</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hurghadaseatours.com/ar/tours/utopia-island</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/utopia-island"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/utopia-island"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/utopia-island"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-utopia-island.jpg</image:loc>
+      <image:title>رحلة جزيرة يوتوبيا والقارب الزجاجي بسفاجا</image:title>
+    </image:image>
+  </url>
+
+  <!-- Beach Horseback Riding & Swimming with Horses -->
+  <url>
+    <loc>https://hurghadaseatours.com/tours/horse-riding-beach</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/horse-riding-beach"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/horse-riding-beach"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/horse-riding-beach"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-horse-riding.jpg</image:loc>
+      <image:title>Beach Horseback Riding and Swimming with Horses Hurghada</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hurghadaseatours.com/ar/tours/horse-riding-beach</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/horse-riding-beach"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/horse-riding-beach"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/horse-riding-beach"/>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-horse-riding.jpg</image:loc>
+      <image:title>تجربة ركوب الخيل على الشاطئ والسباحة في البحر الغردقة</image:title>
+    </image:image>
+  </url>
+
 </urlset>
