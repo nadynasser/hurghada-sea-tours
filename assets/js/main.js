@@ -13,7 +13,7 @@ function trackAnalyticsEvent(eventName, params = {}) {
   } catch (_) {}
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+function initMainApp() {
   // --------------------------------------------------------------------------
   // Smart Booking Date Manager (Egypt Time: No Same-Day, 4PM-7PM Time Windows)
   // --------------------------------------------------------------------------
@@ -103,6 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Auto-suggest default date based on current hour window
       if (!input.value || input.value < sched.minDateStr) {
         input.value = sched.defaultDateStr;
+        input.setAttribute('value', sched.defaultDateStr);
       }
 
       // Find or create notice container
@@ -312,6 +313,18 @@ document.addEventListener('DOMContentLoaded', () => {
   // 5. Ensure WhatsApp routing triggers on all elements
   if (window.HSTWhatsAppRouter) {
     window.HSTWhatsAppRouter.bindAllElements();
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initMainApp);
+} else {
+  initMainApp();
+}
+
+window.addEventListener('load', () => {
+  if (typeof window.HSTSetupSmartBookingDates === 'function') {
+    window.HSTSetupSmartBookingDates();
   }
 });
 
