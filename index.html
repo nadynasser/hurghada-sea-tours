@@ -67,7 +67,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap"></noscript>
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/main.css?v=20261130_v14">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261130_v15">
 
   <!-- ======================================================================
        2. GEO & AEO: Schema.org JSON-LD Structured Data
@@ -623,7 +623,7 @@
         </article>
 
         <!-- Tour Card: Mahmya Island -->
-        <article class="tour-card" data-category="island">
+        <article class="tour-card tour-card-extra" data-category="island">
           <div class="tour-card-media">
             <img src="assets/images/tours/tour-mahmya-island.jpg" alt="Mahmya Island eco-luxury beach resort Giftun Hurghada" width="800" height="600" loading="lazy" decoding="async">
             <span class="card-badge-cat" style="background:#052646; color:#FFD166;">Eco-Luxury ⭐</span>
@@ -657,7 +657,7 @@
         </article>
 
         <!-- Tour Card: Eden Island -->
-        <article class="tour-card" data-category="island">
+        <article class="tour-card tour-card-extra" data-category="island">
           <div class="tour-card-media">
             <img src="assets/images/tours/tour-eden-island.jpg" alt="Eden Island boutique beach club Hurghada" width="800" height="600" loading="lazy" decoding="async">
             <span class="card-badge-cat">Boutique Island</span>
@@ -691,7 +691,7 @@
         </article>
 
         <!-- Tour Card: Utopia Island -->
-        <article class="tour-card" data-category="island">
+        <article class="tour-card tour-card-extra" data-category="island">
           <div class="tour-card-media">
             <img src="assets/images/tours/tour-utopia-island.jpg" alt="Utopia Island sandbar in Safaga Red Sea" width="800" height="600" loading="lazy" decoding="async">
             <span class="card-badge-cat">Natural Wonder</span>
@@ -725,7 +725,7 @@
         </article>
 
         <!-- Tour Card: Scuba Diving -->
-        <article class="tour-card" data-category="snorkeling">
+        <article class="tour-card tour-card-extra" data-category="snorkeling">
           <div class="tour-card-media">
             <img src="assets/images/tours/tour-scuba-diving.jpg" alt="Diver swimming next to vibrant coral reef in Hurghada Red Sea" width="800" height="600" loading="lazy" decoding="async">
             <span class="card-badge-cat" style="background:#0284C7; color:#FFFFFF;">PADI Certified</span>
@@ -759,7 +759,7 @@
         </article>
 
         <!-- Tour Card: Sindbad Submarine -->
-        <article class="tour-card" data-category="submarine">
+        <article class="tour-card tour-card-extra" data-category="submarine">
           <div class="tour-card-media">
             <img src="assets/images/tours/tour-sindbad-submarine.jpg" alt="Sindbad Real Submarine descending underwater in Hurghada" width="800" height="600" loading="lazy" decoding="async">
             <span class="card-badge-cat" style="background:#052646; color:#FFD166;">Real Submarine 🔥</span>
@@ -793,7 +793,7 @@
         </article>
 
         <!-- Tour Card: Private Speedboat -->
-        <article class="tour-card" data-category="private">
+        <article class="tour-card tour-card-extra" data-category="private">
           <div class="tour-card-media">
             <img src="assets/images/tours/tour-private-speedboat.jpg" alt="Fast private speedboat cruising along Hurghada Red Sea coastline" width="800" height="600" loading="lazy" decoding="async">
             <span class="card-badge-cat" style="background:#052646; color:#FFD166;">Private VIP ⚡</span>
@@ -827,7 +827,7 @@
         </article>
 
         <!-- Tour Card: Parasailing -->
-        <article class="tour-card" data-category="adventure">
+        <article class="tour-card tour-card-extra" data-category="adventure">
           <div class="tour-card-media">
             <img src="assets/images/tours/tour-parasailing.jpg" alt="Parasailing parachute over Hurghada Red Sea" width="800" height="600" loading="lazy" decoding="async">
             <span class="card-badge-cat" style="background:#FF5722; color:#fff;">Extreme Fun 🪂</span>
@@ -861,7 +861,7 @@
         </article>
 
         <!-- Tour Card: Fishing Trip -->
-        <article class="tour-card" data-category="adventure">
+        <article class="tour-card tour-card-extra" data-category="adventure">
           <div class="tour-card-media">
             <img src="assets/images/tours/tour-fishing-trip.jpg" alt="Deep sea fishing boat in Red Sea Hurghada" width="800" height="600" loading="lazy" decoding="async">
             <span class="card-badge-cat">Trolling &amp; Bottom</span>
@@ -895,7 +895,7 @@
         </article>
 
         <!-- Tour Card: Sunset Cruise -->
-        <article class="tour-card" data-category="private">
+        <article class="tour-card tour-card-extra" data-category="private">
           <div class="tour-card-media">
             <img src="assets/images/tours/tour-sunset-dinner.jpg" alt="Luxury yacht sunset dinner cruise in Hurghada Red Sea" width="800" height="600" loading="lazy" decoding="async">
             <span class="card-badge-cat" style="background:#673AB7; color:#fff;">Romantic VIP 🌅</span>
@@ -929,7 +929,7 @@
         </article>
 
         <!-- Tour Card: Horse Riding Beach -->
-        <article class="tour-card" data-category="adventure">
+        <article class="tour-card tour-card-extra" data-category="adventure">
           <div class="tour-card-media">
             <img src="assets/images/tours/tour-horse-riding.jpg" alt="Horseback riding along the beach and swimming in the Red Sea Hurghada" width="800" height="600" loading="lazy" decoding="async">
             <span class="card-badge-cat" style="background:#795548; color:#fff;">Unique Experience 🐎</span>
@@ -962,6 +962,12 @@
           </div>
         </article>
 
+      </div>
+      <!-- Progressive Disclosure / Show More Tours Action Button -->
+      <div class="tours-load-more-wrap" id="toursLoadMoreWrap">
+        <button type="button" class="btn btn-load-more-tours" id="btnLoadMoreTours">
+          <span>Show More Tours (10 More Adventures) ↓</span>
+        </button>
       </div>
     </div>
   </main>
@@ -1132,6 +1138,7 @@
           </div>
         </div>
       </div>
+      <p class="swipe-hint mobile-only" style="text-align:center; font-size:0.82rem; color:var(--text-muted); margin-top:10px;">← Swipe horizontally to read all reviews (6 verified stories) →</p>
     </div>
   </section>
 
@@ -1269,6 +1276,6 @@
 
   <!-- JavaScript -->
   <script src="assets/js/whatsapp-router.js?v=20261130_v9" defer></script>
-  <script src="assets/js/main.js?v=20261130_v9" defer></script>
+  <script src="assets/js/main.js?v=20261130_v10" defer></script>
 </body>
 </html>

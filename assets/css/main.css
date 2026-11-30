@@ -592,6 +592,47 @@ button {
   gap: 28px;
 }
 
+/* Progressive Disclosure / Show More Tours */
+.tour-card-extra {
+  display: none !important;
+}
+
+.tours-grid.is-expanded .tour-card-extra {
+  display: flex !important;
+  animation: fadeIn 0.35s ease forwards;
+}
+
+.tours-load-more-wrap {
+  text-align: center;
+  margin-top: 32px;
+  margin-bottom: 8px;
+  width: 100%;
+}
+
+.btn-load-more-tours {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #FFFFFF;
+  color: var(--primary-navy);
+  border: 2px solid var(--primary-navy);
+  padding: 12px 32px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(5, 38, 70, 0.08);
+  transition: all 0.25s ease;
+}
+
+.btn-load-more-tours:hover {
+  background: var(--primary-navy);
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(5, 38, 70, 0.2);
+  transform: translateY(-2px);
+}
+
 /* Tour Card Architecture */
 .tour-card {
   background: var(--bg-card);
@@ -1525,8 +1566,29 @@ button {
   .vip-banner h2 {
     font-size: 1.7rem;
   }
+  /* Mobile Swipe Carousel for Reviews */
   .reviews-grid {
-    grid-template-columns: 1fr;
+    display: flex !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    gap: 16px !important;
+    padding: 8px 16px 20px 16px !important;
+    margin-left: -16px !important;
+    margin-right: -16px !important;
+    scrollbar-width: none !important;
+  }
+  .reviews-grid::-webkit-scrollbar {
+    display: none !important;
+  }
+  .reviews-grid .review-card {
+    flex: 0 0 85% !important;
+    max-width: 85% !important;
+    min-width: 270px !important;
+    scroll-snap-align: center !important;
+    padding: 22px 18px !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 2px 12px rgba(5, 38, 70, 0.08) !important;
   }
   .footer-grid {
     grid-template-columns: 1fr;

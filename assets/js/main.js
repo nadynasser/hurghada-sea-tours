@@ -235,9 +235,28 @@ function initMainApp() {
     });
   }
 
-  // 2. Category Filter Pills for Tours
+  // 2. Category Filter Pills & Progressive Disclosure for Tours
   const filterPills = document.querySelectorAll('.pill-btn');
   const tourCards = document.querySelectorAll('.tour-card');
+  const toursGrid = document.querySelector('.tours-grid');
+  const loadMoreBtn = document.getElementById('btnLoadMoreTours');
+  const loadMoreWrap = document.getElementById('toursLoadMoreWrap');
+
+  if (loadMoreBtn && toursGrid) {
+    loadMoreBtn.addEventListener('click', () => {
+      toursGrid.classList.add('is-expanded');
+      tourCards.forEach(card => {
+        card.style.display = 'flex';
+        card.style.animation = 'fadeIn 0.35s ease forwards';
+      });
+      if (loadMoreWrap) {
+        loadMoreWrap.style.display = 'none';
+      }
+      trackAnalyticsEvent('tours_load_more_clicked', {
+        page_language: document.documentElement.lang || 'en'
+      });
+    });
+  }
 
   filterPills.forEach(pill => {
     pill.addEventListener('click', () => {
@@ -254,15 +273,33 @@ function initMainApp() {
         page_language: document.documentElement.lang || 'en'
       });
 
-      tourCards.forEach(card => {
-        const cardCategory = card.getAttribute('data-category');
-        if (filterValue === 'all' || cardCategory === filterValue) {
-          card.style.display = 'flex';
-          card.style.animation = 'fadeIn 0.3s ease forwards';
-        } else {
-          card.style.display = 'none';
+      if (filterValue === 'all') {
+        const isExpanded = toursGrid && toursGrid.classList.contains('is-expanded');
+        tourCards.forEach((card, index) => {
+          if (isExpanded || index < 6) {
+            card.style.display = 'flex';
+            card.style.animation = 'fadeIn 0.3s ease forwards';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+        if (loadMoreWrap && !isExpanded) {
+          loadMoreWrap.style.display = 'block';
         }
-      });
+      } else {
+        if (loadMoreWrap) {
+          loadMoreWrap.style.display = 'none';
+        }
+        tourCards.forEach(card => {
+          const cardCategory = card.getAttribute('data-category');
+          if (cardCategory === filterValue) {
+            card.style.display = 'flex';
+            card.style.animation = 'fadeIn 0.3s ease forwards';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
     });
   });
 
