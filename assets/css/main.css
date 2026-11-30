@@ -875,15 +875,61 @@ button {
 /* ==========================================================================
    TripAdvisor Rating & Review Styling (High Social Proof & 0 External Bloat)
    ========================================================================== */
-.ta-header-banner {
+.ta-header-banner,
+.ta-hero-banner {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  background: #f2faf6;
-  border: 1px solid #c2ebd9;
-  border-radius: 50px;
-  padding: 8px 20px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  background: #E8F7F0;
+  border: 1.5px solid #00AA6C;
+  border-radius: 20px;
+  padding: 6px 16px;
   margin-bottom: 24px;
+  box-shadow: 0 1px 4px rgba(0, 170, 108, 0.12);
+  max-width: 100%;
+}
+
+.ta-header-banner .ta-top-row,
+.ta-hero-banner .ta-top-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ta-header-banner .ta-brand-group,
+.ta-hero-banner .ta-brand-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  color: #004f32;
+  font-size: 0.95rem;
+}
+
+.ta-header-banner .ta-brand-group svg,
+.ta-hero-banner .ta-brand-group svg {
+  flex-shrink: 0;
+}
+
+.ta-header-banner .ta-score-badge,
+.ta-hero-banner .ta-score-badge {
+  font-weight: 800;
+  color: #006644;
+  font-size: 0.95rem;
+}
+
+.ta-header-banner .ta-divider,
+.ta-hero-banner .ta-divider {
+  color: #00AA6C;
+  font-weight: 700;
+}
+
+.ta-header-banner .ta-meta-text,
+.ta-hero-banner .ta-meta-text {
+  font-size: 0.82rem;
+  color: #006644;
+  font-weight: 600;
 }
 
 .ta-logo-badge {
@@ -924,22 +970,23 @@ button {
 .ta-pill-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   background: #E8F7F0;
-  color: #006644;
-  font-size: 0.78rem;
+  color: #004f32;
+  font-size: 0.8rem;
   font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 12px;
-  border: 1px solid #b7e6d2;
+  padding: 3px 9px;
+  border-radius: 10px;
+  border: 1px solid #00AA6C;
+  white-space: nowrap;
+}
+
+.ta-pill-badge svg {
+  flex-shrink: 0;
 }
 
 .ta-pill-badge .ta-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #00AA6C;
-  display: inline-block;
+  display: none;
 }
 
 .ta-card-top {
@@ -1054,6 +1101,7 @@ button {
 }
 
 @media (max-width: 640px) {
+  .ta-header-banner,
   .ta-hero-banner {
     display: flex;
     flex-direction: column;
@@ -1063,8 +1111,10 @@ button {
     gap: 4px;
     width: 100%;
     box-sizing: border-box;
+    margin-bottom: 18px;
   }
 
+  .ta-header-banner .ta-top-row,
   .ta-hero-banner .ta-top-row {
     display: flex;
     align-items: center;
@@ -1072,14 +1122,23 @@ button {
     width: 100%;
   }
 
+  .ta-header-banner .ta-divider,
   .ta-hero-banner .ta-divider {
     display: none;
   }
 
+  .ta-header-banner .ta-meta-text,
+  .ta-header-banner .ta-rating-total,
   .ta-hero-banner .ta-meta-text {
     font-size: 0.74rem;
     line-height: 1.3;
     color: #005a3c;
+  }
+
+  .ta-pill-badge {
+    font-size: 0.74rem !important;
+    padding: 2px 7px !important;
+    gap: 4px !important;
   }
 
   .ta-detail-rating {
