@@ -873,6 +873,114 @@ button {
 }
 
 /* ==========================================================================
+   TripAdvisor Rating & Review Styling (High Social Proof & 0 External Bloat)
+   ========================================================================== */
+.ta-header-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #f2faf6;
+  border: 1px solid #c2ebd9;
+  border-radius: 50px;
+  padding: 8px 20px;
+  margin-bottom: 24px;
+}
+
+.ta-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  color: #004f32;
+  font-size: 0.95rem;
+  letter-spacing: -0.2px;
+}
+
+.ta-circles {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ta-circle {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #00AA6C;
+  display: inline-block;
+}
+
+.ta-rating-score {
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #004f32;
+}
+
+.ta-rating-total {
+  font-size: 0.85rem;
+  color: #557b6d;
+}
+
+.ta-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #E8F7F0;
+  color: #006644;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 12px;
+  border: 1px solid #b7e6d2;
+}
+
+.ta-pill-badge .ta-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #00AA6C;
+  display: inline-block;
+}
+
+.ta-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.ta-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #00AA6C;
+  background: #E8F7F0;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.ta-review-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.ta-meta-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.ta-reviewer-country {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ==========================================================================
    AEO FAQ Accordion Section
    ========================================================================== */
 .faq-section {
