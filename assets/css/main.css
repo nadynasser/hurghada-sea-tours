@@ -974,6 +974,35 @@ button {
   color: var(--text-muted);
 }
 
+.ta-detail-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #E8F7F0;
+  border: 1px solid #b7e6d2;
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #004f32;
+  vertical-align: middle;
+}
+
+.ta-detail-rating svg {
+  flex-shrink: 0;
+}
+
+.ta-detail-rating .ta-brand {
+  font-weight: 800;
+  color: #004f32;
+  letter-spacing: -0.2px;
+}
+
+.ta-detail-rating .ta-score {
+  font-weight: 800;
+  color: #00AA6C;
+}
+
 .ta-reviewer-country {
   display: inline-flex;
   align-items: center;
