@@ -14,6 +14,151 @@ function trackAnalyticsEvent(eventName, params = {}) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  // --------------------------------------------------------------------------
+  // Smart Booking Date Manager (Egypt Time: No Same-Day, 4PM-7PM Time Windows)
+  // --------------------------------------------------------------------------
+  function setupSmartBookingDates() {
+    const getSched = () => {
+      let now = new Date();
+      let currentHour = now.getHours();
+      try {
+        const cairoStr = now.toLocaleString('en-US', { timeZone: 'Africa/Cairo' });
+        const cairoDate = new Date(cairoStr);
+        if (!isNaN(cairoDate.getTime())) {
+          now = cairoDate;
+          currentHour = cairoDate.getHours();
+        }
+      } catch (_) {}
+
+      const pad = (n) => String(n).padStart(2, '0');
+      const toYMD = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+      const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      const dayAfterTomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2);
+
+      const tomorrowStr = toYMD(tomorrow);
+      const dayAfterTomorrowStr = toYMD(dayAfterTomorrow);
+
+      // Rule 1: No same-day bookings: minimum selectable date is tomorrow
+      const minDateStr = tomorrowStr;
+
+      // Window logic:
+      // 12:00 AM - 4:00 PM: suggest tomorrow (tomorrowStr)
+      // 4:00 PM - 7:00 PM (and later): suggest day after tomorrow (dayAfterTomorrowStr)
+      // Tomorrow remains selectable between 4 PM - 7 PM (and later) but triggers urgent confirmation notice
+      const isAfter4PM = currentHour >= 16;
+      const defaultDateStr = isAfter4PM ? dayAfterTomorrowStr : tomorrowStr;
+
+      return {
+        now,
+        currentHour,
+        tomorrowStr,
+        dayAfterTomorrowStr,
+        minDateStr,
+        defaultDateStr,
+        isAfter4PM
+      };
+    };
+
+    window.HSTGetBookingSchedule = getSched;
+
+    const langKey = (document.documentElement.lang || 'en').toLowerCase().substring(0, 2);
+
+    const TEXTS = {
+      ar: {
+        urgentTomorrow: '⚠️ تنبيه: الحجز ليوم الغد بعد الساعة 4:00 مساءً يتطلب تأكيداً من الإدارة لإمكانية توفير المقاعد وتصاريح الإبحار.',
+        availableOk: '✅ متاح للحجز المباشر والتأكيد السريع.',
+        pastOrSameDayAlert: 'عفواً، الحجز في نفس اليوم غير متاح. يرجى اختيار تاريخ يبدأ من الغد.'
+      },
+      en: {
+        urgentTomorrow: '⚠️ Notice: Booking for tomorrow after 4:00 PM requires confirmation from our team for seat & permit availability.',
+        availableOk: '✅ Available for direct booking & instant confirmation.',
+        pastOrSameDayAlert: 'Same-day booking is not available. Please select tomorrow or a later date.'
+      },
+      de: {
+        urgentTomorrow: '⚠️ Hinweis: Buchungen für morgen nach 16:00 Uhr erfordern eine Bestätigung bezüglich Verfügbarkeit.',
+        availableOk: '✅ Verfügbar für direkte Buchung & Bestätigung.',
+        pastOrSameDayAlert: 'Buchungen am selben Tag sind nicht möglich. Bitte wählen Sie ein Datum ab morgen.'
+      },
+      ru: {
+        urgentTomorrow: '⚠️ Внимание: бронирование на завтра после 16:00 требует подтверждения наличия свободных мест.',
+        availableOk: '✅ Доступно для прямого бронирования.',
+        pastOrSameDayAlert: 'Бронирование в день поездки недоступно. Выберите дату начиная с завтра.'
+      },
+      pl: {
+        urgentTomorrow: '⚠️ Uwaga: Rezerwacje na jutro po 16:00 wymagają potwierdzenia dostępności miejsc i pozwoleń.',
+        availableOk: '✅ Dostępne do natychmiastowej rezerwacji.',
+        pastOrSameDayAlert: 'Rezerwacja na ten sam dzień jest niedostępna. Prosimy wybrać termin od jutra.'
+      }
+    };
+
+    const T = TEXTS[langKey] || TEXTS.en;
+    const sched = getSched();
+
+    const dateInputs = document.querySelectorAll('input[type="date"], input.booking-input[type="date"]');
+    dateInputs.forEach(input => {
+      // Physically constrain native calendar picker: min is tomorrow (never today or past)
+      input.setAttribute('min', sched.minDateStr);
+
+      // Auto-suggest default date based on current hour window
+      if (!input.value || input.value < sched.minDateStr) {
+        input.value = sched.defaultDateStr;
+      }
+
+      // Find or create notice container
+      let noticeBox = input.parentNode.querySelector('.hst-booking-date-notice');
+      if (!noticeBox) {
+        noticeBox = document.createElement('div');
+        noticeBox.className = 'hst-booking-date-notice';
+        noticeBox.style.marginTop = '8px';
+        noticeBox.style.fontSize = '12.5px';
+        noticeBox.style.lineHeight = '1.45';
+        noticeBox.style.padding = '8px 12px';
+        noticeBox.style.borderRadius = '8px';
+        noticeBox.style.transition = 'all 0.25s ease';
+        input.parentNode.appendChild(noticeBox);
+      }
+
+      const updateNotice = () => {
+        const val = input.value;
+        if (!val) {
+          noticeBox.style.display = 'none';
+          return;
+        }
+
+        // Prevent past/today manual input
+        if (val < sched.minDateStr) {
+          input.value = sched.minDateStr;
+          alert(T.pastOrSameDayAlert);
+          return updateNotice();
+        }
+
+        noticeBox.style.display = 'flex';
+        noticeBox.style.alignItems = 'flex-start';
+        noticeBox.style.gap = '6px';
+
+        // Tomorrow selected after 4:00 PM
+        if (val === sched.tomorrowStr && sched.isAfter4PM) {
+          noticeBox.style.background = '#FFFBEB';
+          noticeBox.style.color = '#92400E';
+          noticeBox.style.border = '1px solid #FCD34D';
+          noticeBox.textContent = T.urgentTomorrow;
+        } else {
+          noticeBox.style.background = '#F0FDF4';
+          noticeBox.style.color = '#166534';
+          noticeBox.style.border = '1px solid #86EFAC';
+          noticeBox.textContent = T.availableOk;
+        }
+      };
+
+      input.addEventListener('change', updateNotice);
+      input.addEventListener('input', updateNotice);
+      updateNotice();
+    });
+  }
+
+  window.HSTSetupSmartBookingDates = setupSmartBookingDates;
+  setupSmartBookingDates();
   // 1. Mobile Menu Drawer Toggle (auto-creates drawer & button if missing on subpages)
   const siteHeader = document.querySelector('.site-header');
   const headerActions = document.querySelector('.header-actions');

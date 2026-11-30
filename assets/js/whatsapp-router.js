@@ -548,10 +548,36 @@
         const hasFormInputs = Boolean(form.date || form.hotel || form.location);
         const loc = form.location || form.hotel || '';
 
+        // Smart Booking Date - check urgent tomorrow flag (after 4:00 PM Egypt time)
+        let travelDateStr = form.date || null;
+        if (travelDateStr) {
+          let sched = null;
+          if (typeof window.HSTGetBookingSchedule === 'function') {
+            sched = window.HSTGetBookingSchedule();
+          } else {
+            try {
+              const cairoDate = new Date(new Date().toLocaleString('en-US', { timeZone: 'Africa/Cairo' }));
+              const pad = (n) => String(n).padStart(2, '0');
+              const tom = new Date(cairoDate.getFullYear(), cairoDate.getMonth(), cairoDate.getDate() + 1);
+              sched = {
+                tomorrowStr: `${tom.getFullYear()}-${pad(tom.getMonth() + 1)}-${pad(tom.getDate())}`,
+                isAfter4PM: cairoDate.getHours() >= 16
+              };
+            } catch (_) {}
+          }
+          if (sched && travelDateStr === sched.tomorrowStr && sched.isAfter4PM) {
+            if (currentLang === 'ar') travelDateStr += ' (⚠️ حجز عاجل للغد - يتطلب تأكيد الإمكانية)';
+            else if (currentLang === 'de') travelDateStr += ' (⚠️ Dringende Buchung für morgen - Vorbehaltlich Bestätigung)';
+            else if (currentLang === 'ru') travelDateStr += ' (⚠️ Срочно на завтра - требуется подтверждение)';
+            else if (currentLang === 'pl') travelDateStr += ' (⚠️ Pilna rezerwacja na jutro - wymaga potwierdzenia)';
+            else travelDateStr += ' (⚠️ Urgent Tomorrow Booking - Subject to confirmation)';
+          }
+        }
+
         if (currentLang === 'ar') {
           if (hasFormInputs) {
             let msg = `مرحباً Hurghada Sea Tours! أود حجز رحلة:\n🏖️ الرحلة: ${targetProduct} (${targetPrice || ''})\n`;
-            if (form.date) msg += `📅 تاريخ الرحلة: ${form.date}\n`;
+            if (travelDateStr) msg += `📅 تاريخ الرحلة: ${travelDateStr}\n`;
             if (form.adults) msg += `👥 البالغين: ${form.adults}\n`;
             if (form.kids && form.kids !== '0') msg += `🧒 الأطفال (أقل من 6 سنوات): ${form.kids} (الرضع تحت سنتين مجاناً)\n`;
             if (loc) {
@@ -570,7 +596,7 @@
         if (currentLang === 'de') {
           if (hasFormInputs) {
             let msg = `Hallo Hurghada Sea Tours! Ich möchte folgenden Ausflug buchen:\n🏖️ Ausflug: ${targetProduct} (${targetPrice || ''})\n`;
-            if (form.date) msg += `📅 Reisedatum: ${form.date}\n`;
+            if (travelDateStr) msg += `📅 Reisedatum: ${travelDateStr}\n`;
             if (form.adults) msg += `👥 Erwachsene: ${form.adults}\n`;
             if (form.kids && form.kids !== '0') msg += `🧒 Kinder (unter 6 Jahre): ${form.kids} (unter 2 Jahre kostenlos)\n`;
             if (loc) {
@@ -589,7 +615,7 @@
         if (currentLang === 'ru') {
           if (hasFormInputs) {
             let msg = `Здравствуйте, Hurghada Sea Tours! Я хочу забронировать:\n🏖️ Экскурсия: ${targetProduct} (${targetPrice || ''})\n`;
-            if (form.date) msg += `📅 Дата поездки: ${form.date}\n`;
+            if (travelDateStr) msg += `📅 Дата поездки: ${travelDateStr}\n`;
             if (form.adults) msg += `👥 Взрослые: ${form.adults}\n`;
             if (form.kids && form.kids !== '0') msg += `🧒 Дети (до 6 лет): ${form.kids} (до 2 лет бесплатно)\n`;
             if (loc) {
@@ -608,7 +634,7 @@
         if (currentLang === 'pl') {
           if (hasFormInputs) {
             let msg = `Cześć Hurghada Sea Tours! Chciałbym zarezerwować wycieczkę:\n🏖️ Wycieczka: ${targetProduct} (${targetPrice || ''})\n`;
-            if (form.date) msg += `📅 Data rejsu: ${form.date}\n`;
+            if (travelDateStr) msg += `📅 Data rejsu: ${travelDateStr}\n`;
             if (form.adults) msg += `👥 Dorośli: ${form.adults}\n`;
             if (form.kids && form.kids !== '0') msg += `🧒 Dzieci (poniżej 6 lat): ${form.kids} (do 2 lat gratis)\n`;
             if (loc) {
@@ -627,7 +653,7 @@
         // English default
         if (hasFormInputs) {
           let msg = `Hi Hurghada Sea Tours! I would like to book:\n🏖️ Tour: ${targetProduct} (${targetPrice || ''})\n`;
-          if (form.date) msg += `📅 Travel Date: ${form.date}\n`;
+          if (travelDateStr) msg += `📅 Travel Date: ${travelDateStr}\n`;
           if (form.adults) msg += `👥 Adults: ${form.adults}\n`;
           if (form.kids && form.kids !== '0') msg += `🧒 Children (Under 6): ${form.kids} (Infants under 2 Free)\n`;
           if (loc) {
@@ -814,6 +840,10 @@
           });
         };
       });
+
+      if (typeof window.HSTSetupSmartBookingDates === 'function') {
+        window.HSTSetupSmartBookingDates();
+      }
     }
   }
 
