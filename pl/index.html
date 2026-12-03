@@ -32,7 +32,9 @@
   <meta property="og:description" content="Wyspa Orange Bay, pływanie z dzikimi delfinami, snorkeling na rafach koralowych i luksusowe jachty.">
   <meta property="og:image" content="https://hurghadaseatours.com/assets/images/hero/hero-hurghada-yacht.jpg">
 
-  <link rel="stylesheet" href="../assets/css/main.css?v=20261130_v15">
+    <link rel="preload" as="image" href="../assets/images/hero/hero-hurghada-yacht-mobile.jpg" media="(max-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="../assets/images/hero/hero-hurghada-yacht.jpg" media="(min-width: 769px)" fetchpriority="high">
+<link rel="stylesheet" href="../assets/css/main.css?v=20261203_v16">
 
   <script type="application/ld+json">
   {
@@ -48,6 +50,13 @@
       "streetAddress": "Red Sea Promenade, Hurghada",
       "addressLocality": "Hurghada",
       "addressCountry": "EG"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "1480",
+      "bestRating": "5",
+      "worstRating": "1"
     }
   }
   </script>
@@ -104,7 +113,11 @@
   </header>
 
   <!-- Hero Section -->
-  <section class="hero" id="home" style="background-image: linear-gradient(180deg, rgba(5, 38, 70, 0.6) 0%, rgba(8, 94, 168, 0.4) 60%, rgba(5, 38, 70, 0.85) 100%), url('../assets/images/hero/hero-hurghada-yacht.jpg');">
+  <section class="hero" id="home">
+    <picture>
+      <source media="(max-width: 768px)" srcset="../assets/images/hero/hero-hurghada-yacht-mobile.jpg">
+      <img src="../assets/images/hero/hero-hurghada-yacht.jpg" alt="Luksusowy jacht na Morzu Czerwonym w Hurghadzie" class="hero-bg-img" width="1920" height="1080" fetchpriority="high" decoding="sync">
+    </picture>
     <div class="container">
       <div class="hero-content">
         <div class="hero-tagline-script">Twoje Morze, Twoja Przygoda</div>

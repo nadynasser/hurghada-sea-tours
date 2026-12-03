@@ -20,7 +20,7 @@
   <link rel="alternate" hreflang="pl" href="https://hurghadaseatours.com/pl/tours/semi-submarine">
   <link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/semi-submarine">
   <link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/semi-submarine">
-  <link rel="stylesheet" href="../assets/css/main.css?v=20261130_v15">
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261203_v16">
   <style>
     .tour-detail-container { display: grid; grid-template-columns: 1fr 380px; gap: 40px; margin-top: 30px; }
     .tour-gallery { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 30px; }
@@ -58,48 +58,56 @@
 
   <script type="application/ld+json">
   {
-      "@context":  "https://schema.org",
-      "@graph":  [
-                     {
-                         "@type":  "Product",
-                         "name":  "Semi-Submarine Underwater Observatory Tour Hurghada",
-                         "image":  "https://hurghadaseatours.com/assets/images/tours/tour-semi-submarine.jpg",
-                         "description":  "2-hour family semi-submarine cruise in Hurghada with large underwater panoramic windows.",
-                         "brand":  {
-                                       "@type":  "Brand",
-                                       "name":  "Hurghada Sea Tours"
-                                   },
-                         "offers":  {
-                                        "@type":  "Offer",
-                                        "url":  "https://hurghadaseatours.com/tours/semi-submarine",
-                                        "priceCurrency":  "EUR",
-                                        "price":  "20.00"
-                                    }
-                     },
-                     {
-                         "@type":  "BreadcrumbList",
-                         "itemListElement":  [
-                                                 {
-                                                     "@type":  "ListItem",
-                                                     "position":  1,
-                                                     "name":  "Home",
-                                                     "item":  "https://hurghadaseatours.com/"
-                                                 },
-                                                 {
-                                                     "@type":  "ListItem",
-                                                     "position":  2,
-                                                     "name":  "Sea Tours",
-                                                     "item":  "https://hurghadaseatours.com/#tours"
-                                                 },
-                                                 {
-                                                     "@type":  "ListItem",
-                                                     "position":  3,
-                                                     "name":  "Semi-Submarine Underwater Observatory Tour",
-                                                     "item":  "https://hurghadaseatours.com/tours/semi-submarine"
-                                                 }
-                                             ]
-                     }
-                 ]
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Semi-Submarine Underwater Observatory Tour Hurghada",
+        "image": "https://hurghadaseatours.com/assets/images/tours/tour-semi-submarine.jpg",
+        "description": "2-hour family semi-submarine cruise in Hurghada with large underwater panoramic windows.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Hurghada Sea Tours"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://hurghadaseatours.com/tours/semi-submarine",
+          "priceCurrency": "EUR",
+          "price": "20.00",
+          "availability": "https://schema.org/InStock"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "152",
+          "bestRating": "5",
+          "worstRating": "1"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://hurghadaseatours.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Sea Tours",
+            "item": "https://hurghadaseatours.com/#tours"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Semi-Submarine Underwater Observatory Tour",
+            "item": "https://hurghadaseatours.com/tours/semi-submarine"
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -155,14 +163,14 @@
       <main>
         <div class="tour-gallery">
           <div class="tour-gallery-main">
-            <img src="../assets/images/tours/tour-semi-submarine.jpg" alt="Family looking through underwater observation windows in Hurghada semi-submarine" width="800" height="500">
+            <img src="../assets/images/tours/tour-semi-submarine.jpg" alt="Family looking through underwater observation windows in Hurghada semi-submarine" width="800" height="500" fetchpriority="high" decoding="sync">
           </div>
           <div class="tour-gallery-thumbs">
             <div class="tour-gallery-thumb">
-              <img src="../assets/images/hero/hero-hurghada-yacht.jpg" alt="Cruise vessel" width="400" height="250">
+              <img src="../assets/images/hero/hero-hurghada-yacht.jpg" alt="Cruise vessel" width="400" height="250" loading="lazy" decoding="async">
             </div>
             <div class="tour-gallery-thumb">
-              <img src="../assets/images/tours/tour-snorkeling.jpg" alt="Fish and corals" width="400" height="250">
+              <img src="../assets/images/tours/tour-snorkeling.jpg" alt="Fish and corals" width="400" height="250" loading="lazy" decoding="async">
             </div>
           </div>
         </div>

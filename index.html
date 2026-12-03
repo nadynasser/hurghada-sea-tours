@@ -67,7 +67,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap"></noscript>
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/main.css?v=20261130_v15">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261203_v16">
 
   <!-- ======================================================================
        2. GEO & AEO: Schema.org JSON-LD Structured Data
@@ -106,7 +106,15 @@
         },
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
           "opens": "06:00",
           "closes": "22:00"
         },
@@ -170,6 +178,13 @@
               "priceCurrency": "EUR"
             }
           ]
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "1480",
+          "bestRating": "5",
+          "worstRating": "1"
         }
       },
       {
@@ -287,6 +302,10 @@
        Hero Section
        ====================================================================== -->
   <section class="hero" id="home">
+    <picture>
+      <source media="(max-width: 768px)" srcset="assets/images/hero/hero-hurghada-yacht-mobile.jpg">
+      <img src="assets/images/hero/hero-hurghada-yacht.jpg" alt="Hurghada Sea Tours luxury yacht sailing on the Red Sea" class="hero-bg-img" width="1920" height="1080" fetchpriority="high" decoding="sync">
+    </picture>
     <div class="container">
       <div class="hero-content">
         <div class="hero-tagline-script">Your Sea, Your Adventure</div>

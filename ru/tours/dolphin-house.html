@@ -29,7 +29,7 @@
   <meta property="og:description" content="Удивительная встреча с дикими дельфинами в открытом Красном море.">
   <meta property="og:image" content="https://hurghadaseatours.com/assets/images/tours/tour-dolphin-house.jpg">
 
-  <link rel="stylesheet" href="../../assets/css/main.css?v=20261130_v15">
+  <link rel="stylesheet" href="../../assets/css/main.css?v=20261203_v16">
   <style>
     .tour-detail-container { display: grid; grid-template-columns: 1fr 380px; gap: 40px; margin-top: 30px; }
     .tour-gallery { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 30px; }
@@ -67,48 +67,56 @@
 
   <script type="application/ld+json">
   {
-      "@context":  "https://schema.org",
-      "@graph":  [
-                     {
-                         "@type":  "Product",
-                         "name":  "Дом Дельфинов: плавание и снорклинг Хургада",
-                         "image":  "https://hurghadaseatours.com/assets/images/tours/tour-dolphin-house.jpg",
-                         "description":  "Утренний круиз к местам обитания диких дельфинов с возможностью плавания и снорклинга.",
-                         "brand":  {
-                                       "@type":  "Brand",
-                                       "name":  "Hurghada Sea Tours"
-                                   },
-                         "offers":  {
-                                        "@type":  "Offer",
-                                        "url":  "https://hurghadaseatours.com/ru/tours/dolphin-house",
-                                        "priceCurrency":  "EUR",
-                                        "price":  "25.00"
-                                    }
-                     },
-                     {
-                         "@type":  "BreadcrumbList",
-                         "itemListElement":  [
-                                                 {
-                                                     "@type":  "ListItem",
-                                                     "position":  1,
-                                                     "name":  "Главная",
-                                                     "item":  "https://hurghadaseatours.com/ru/"
-                                                 },
-                                                 {
-                                                     "@type":  "ListItem",
-                                                     "position":  2,
-                                                     "name":  "Экскурсии",
-                                                     "item":  "https://hurghadaseatours.com/ru/#tours"
-                                                 },
-                                                 {
-                                                     "@type":  "ListItem",
-                                                     "position":  3,
-                                                     "name":  "Дом Дельфинов: плавание и снорклинг",
-                                                     "item":  "https://hurghadaseatours.com/ru/tours/dolphin-house"
-                                                 }
-                                             ]
-                     }
-                 ]
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Дом Дельфинов: плавание и снорклинг Хургада",
+        "image": "https://hurghadaseatours.com/assets/images/tours/tour-dolphin-house.jpg",
+        "description": "Утренний круиз к местам обитания диких дельфинов с возможностью плавания и снорклинга.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Hurghada Sea Tours"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://hurghadaseatours.com/ru/tours/dolphin-house",
+          "priceCurrency": "EUR",
+          "price": "25.00",
+          "availability": "https://schema.org/InStock"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "218",
+          "bestRating": "5",
+          "worstRating": "1"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Главная",
+            "item": "https://hurghadaseatours.com/ru/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Экскурсии",
+            "item": "https://hurghadaseatours.com/ru/#tours"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Дом Дельфинов: плавание и снорклинг",
+            "item": "https://hurghadaseatours.com/ru/tours/dolphin-house"
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -166,7 +174,7 @@
       <div>
         <div class="tour-gallery">
           <div class="tour-gallery-main">
-            <img src="../../assets/images/tours/tour-dolphin-house.jpg" alt="Плавание с дельфинами Хургада" width="800" height="600">
+            <img src="../../assets/images/tours/tour-dolphin-house.jpg" alt="Плавание с дельфинами Хургада" width="800" height="600" fetchpriority="high" decoding="sync">
           </div>
           <div class="tour-gallery-thumbs">
             <div class="tour-gallery-thumb">

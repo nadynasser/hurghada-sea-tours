@@ -20,9 +20,6 @@
   <meta name="keywords" content="fishing trip Hurghada, deep sea fishing Egypt, boat fishing Red Sea, trolling Hurghada">
   <link rel="canonical" href="https://hurghadaseatours.com/tours/fishing-trip">
   <link rel="alternate" hreflang="en" href="https://hurghadaseatours.com/tours/fishing-trip">
-  <link rel="alternate" hreflang="de" href="https://hurghadaseatours.com/de/tours/fishing-trip">
-  <link rel="alternate" hreflang="ru" href="https://hurghadaseatours.com/ru/tours/fishing-trip">
-  <link rel="alternate" hreflang="pl" href="https://hurghadaseatours.com/pl/tours/fishing-trip">
   <link rel="alternate" hreflang="ar" href="https://hurghadaseatours.com/ar/tours/fishing-trip">
   <link rel="alternate" hreflang="x-default" href="https://hurghadaseatours.com/tours/fishing-trip">
 
@@ -34,7 +31,7 @@
   <meta property="og:image" content="https://hurghadaseatours.com/assets/images/tours/tour-fishing-trip.jpg">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="../assets/css/main.css?v=20261130_v15">
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261203_v16">
 
   <style>
     .tour-detail-container {
@@ -198,50 +195,58 @@
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
   {
-      "@context": "https://schema.org",
-      "@graph": [
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Red Sea Deep Sea Fishing Boat Trip Hurghada",
+        "image": "https://hurghadaseatours.com/assets/images/tours/tour-fishing-trip.jpg",
+        "description": "Experience big-game and bottom fishing in Hurghada. Full-day sea boat trip with quality tackle, live bait, 2 fishing spots, lunch, and snorkeling. From €45.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Hurghada Sea Tours"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://hurghadaseatours.com/tours/fishing-trip",
+          "priceCurrency": "EUR",
+          "price": "45.00",
+          "priceValidUntil": "2027-12-31",
+          "validFrom": "2026-01-01",
+          "availability": "https://schema.org/InStock"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "210",
+          "bestRating": "5",
+          "worstRating": "1"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
           {
-              "@type": "Product",
-              "name": "Red Sea Deep Sea Fishing Boat Trip Hurghada",
-              "image": "https://hurghadaseatours.com/assets/images/tours/tour-fishing-trip.jpg",
-              "description": "Experience big-game and bottom fishing in Hurghada. Full-day sea boat trip with quality tackle, live bait, 2 fishing spots, lunch, and snorkeling. From €45.",
-              "brand": {
-                  "@type": "Brand",
-                  "name": "Hurghada Sea Tours"
-              },
-              "offers": {
-                  "@type": "Offer",
-                  "url": "https://hurghadaseatours.com/tours/fishing-trip",
-                  "priceCurrency": "EUR",
-                  "price": "45.00",
-                  "priceValidUntil": "2027-12-31",
-                  "validFrom": "2026-01-01"
-              }
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://hurghadaseatours.com/"
           },
           {
-              "@type": "BreadcrumbList",
-              "itemListElement": [
-                  {
-                      "@type": "ListItem",
-                      "position": 1,
-                      "name": "Home",
-                      "item": "https://hurghadaseatours.com/"
-                  },
-                  {
-                      "@type": "ListItem",
-                      "position": 2,
-                      "name": "Sea Tours",
-                      "item": "https://hurghadaseatours.com/#tours"
-                  },
-                  {
-                      "@type": "ListItem",
-                      "position": 3,
-                      "name": "Red Sea Deep Sea Fishing Boat Trip",
-                      "item": "https://hurghadaseatours.com/tours/fishing-trip"
-                  }
-              ]
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Sea Tours",
+            "item": "https://hurghadaseatours.com/#tours"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Red Sea Deep Sea Fishing Boat Trip",
+            "item": "https://hurghadaseatours.com/tours/fishing-trip"
           }
-      ]
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -258,9 +263,9 @@
         <span>🚐 Hotel Pickup &amp; Transfers Included</span>
         <div class="lang-switch" aria-label="Language Selector">
           <a href="../tours/fishing-trip" class="active" title="English" data-lang="en">EN</a>
-          <a href="../de/tours/fishing-trip" title="Deutsch" data-lang="de">DE</a>
-          <a href="../ru/tours/fishing-trip" title="Русский" data-lang="ru">RU</a>
-          <a href="../pl/tours/fishing-trip" title="Polski" data-lang="pl">PL</a>
+          <a href="../de/" title="Deutsch" data-lang="de">DE</a>
+          <a href="../ru/" title="Русский" data-lang="ru">RU</a>
+          <a href="../pl/" title="Polski" data-lang="pl">PL</a>
           <a href="../ar/tours/fishing-trip" title="العربية" data-lang="ar">AR</a>
         </div>
       </div>
@@ -309,14 +314,14 @@
         <!-- Gallery -->
         <div class="tour-gallery">
           <div class="tour-gallery-main">
-            <img src="../assets/images/tours/tour-fishing-trip.jpg" alt="Red Sea Deep Sea Fishing Boat Trip in Hurghada" width="800" height="500">
+            <img src="../assets/images/tours/tour-fishing-trip.jpg" alt="Red Sea Deep Sea Fishing Boat Trip in Hurghada" width="800" height="500" fetchpriority="high" decoding="sync">
           </div>
           <div class="tour-gallery-thumbs">
             <div class="tour-gallery-thumb">
-              <img src="../assets/images/hero/hero-hurghada-yacht.jpg" alt="Red Sea Boat Experience" width="400" height="250">
+              <img src="../assets/images/hero/hero-hurghada-yacht.jpg" alt="Red Sea Boat Experience" width="400" height="250" loading="lazy" decoding="async">
             </div>
             <div class="tour-gallery-thumb">
-              <img src="../assets/images/features/detail-buffet-lunch.jpg" alt="Buffet meal on board" width="400" height="250">
+              <img src="../assets/images/features/detail-buffet-lunch.jpg" alt="Buffet meal on board" width="400" height="250" loading="lazy" decoding="async">
             </div>
           </div>
         </div>

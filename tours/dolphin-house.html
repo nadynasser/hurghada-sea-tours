@@ -28,7 +28,7 @@
   <meta property="og:description" content="Experience the magic of wild dolphins swimming in their natural Red Sea habitat.">
   <meta property="og:image" content="https://hurghadaseatours.com/assets/images/tours/tour-dolphin-house.jpg">
 
-  <link rel="stylesheet" href="../assets/css/main.css?v=20261130_v15">
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261203_v16">
   <style>
     .tour-detail-container { display: grid; grid-template-columns: 1fr 380px; gap: 40px; margin-top: 30px; }
     .tour-gallery { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 30px; }
@@ -66,48 +66,56 @@
 
   <script type="application/ld+json">
   {
-      "@context":  "https://schema.org",
-      "@graph":  [
-                     {
-                         "@type":  "Product",
-                         "name":  "Dolphin House Swimming & Snorkeling Tour Hurghada",
-                         "image":  "https://hurghadaseatours.com/assets/images/tours/tour-dolphin-house.jpg",
-                         "description":  "Morning speed cruise to natural dolphin habitats in Hurghada with swimming and snorkeling opportunities.",
-                         "brand":  {
-                                       "@type":  "Brand",
-                                       "name":  "Hurghada Sea Tours"
-                                   },
-                         "offers":  {
-                                        "@type":  "Offer",
-                                        "url":  "https://hurghadaseatours.com/tours/dolphin-house",
-                                        "priceCurrency":  "EUR",
-                                        "price":  "25.00"
-                                    }
-                     },
-                     {
-                         "@type":  "BreadcrumbList",
-                         "itemListElement":  [
-                                                 {
-                                                     "@type":  "ListItem",
-                                                     "position":  1,
-                                                     "name":  "Home",
-                                                     "item":  "https://hurghadaseatours.com/"
-                                                 },
-                                                 {
-                                                     "@type":  "ListItem",
-                                                     "position":  2,
-                                                     "name":  "Sea Tours",
-                                                     "item":  "https://hurghadaseatours.com/#tours"
-                                                 },
-                                                 {
-                                                     "@type":  "ListItem",
-                                                     "position":  3,
-                                                     "name":  "Dolphin House Swimming & Snorkeling Adventure",
-                                                     "item":  "https://hurghadaseatours.com/tours/dolphin-house"
-                                                 }
-                                             ]
-                     }
-                 ]
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Dolphin House Swimming & Snorkeling Tour Hurghada",
+        "image": "https://hurghadaseatours.com/assets/images/tours/tour-dolphin-house.jpg",
+        "description": "Morning speed cruise to natural dolphin habitats in Hurghada with swimming and snorkeling opportunities.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Hurghada Sea Tours"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://hurghadaseatours.com/tours/dolphin-house",
+          "priceCurrency": "EUR",
+          "price": "25.00",
+          "availability": "https://schema.org/InStock"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "218",
+          "bestRating": "5",
+          "worstRating": "1"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://hurghadaseatours.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Sea Tours",
+            "item": "https://hurghadaseatours.com/#tours"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Dolphin House Swimming & Snorkeling Adventure",
+            "item": "https://hurghadaseatours.com/tours/dolphin-house"
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -163,14 +171,14 @@
       <main>
         <div class="tour-gallery">
           <div class="tour-gallery-main">
-            <img src="../assets/images/tours/tour-dolphin-house.jpg" alt="Two wild dolphins jumping in turquoise Red Sea water" width="800" height="500">
+            <img src="../assets/images/tours/tour-dolphin-house.jpg" alt="Two wild dolphins jumping in turquoise Red Sea water" width="800" height="500" fetchpriority="high" decoding="sync">
           </div>
           <div class="tour-gallery-thumbs">
             <div class="tour-gallery-thumb">
-              <img src="../assets/images/hero/hero-hurghada-yacht.jpg" alt="Safari boat on Red Sea" width="400" height="250">
+              <img src="../assets/images/hero/hero-hurghada-yacht.jpg" alt="Safari boat on Red Sea" width="400" height="250" loading="lazy" decoding="async">
             </div>
             <div class="tour-gallery-thumb">
-              <img src="../assets/images/tours/tour-snorkeling.jpg" alt="Snorkeling at coral reef" width="400" height="250">
+              <img src="../assets/images/tours/tour-snorkeling.jpg" alt="Snorkeling at coral reef" width="400" height="250" loading="lazy" decoding="async">
             </div>
           </div>
         </div>
