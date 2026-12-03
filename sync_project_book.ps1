@@ -8,7 +8,7 @@ if (-not (Test-Path $sourceMd)) {
 }
 
 $destinations = @(
-    "C:\Users\hp\Desktop\كتاب_المشروع_HurghadaSeaTours.md",
+    "D:\Hurghada Sea Tours\08 - Reports and Progress\كتاب_المشروع_HurghadaSeaTours.md",
     "C:\Users\hp\Documents\كتاب_المشروع_HurghadaSeaTours.md"
 )
 
@@ -25,7 +25,7 @@ foreach ($dest in $destinations) {
     }
 }
 
-# Generate styled HTML version for instant viewing on Desktop
+# Generate styled HTML version for viewing in D:\Hurghada Sea Tours\08 - Reports and Progress
 $content = Get-Content $sourceMd -Raw -Encoding UTF8
 $html = @"
 <!DOCTYPE html>
@@ -56,9 +56,9 @@ $content
 </html>
 "@
 
-$htmlPath = "C:\Users\hp\Desktop\كتاب_المشروع_HurghadaSeaTours.html"
+$htmlPath = "D:\Hurghada Sea Tours\08 - Reports and Progress\كتاب_المشروع_HurghadaSeaTours.html"
 Set-Content -Path $htmlPath -Value $html -Encoding UTF8
-Write-Host "Created interactive HTML viewer on Desktop: $htmlPath"
+Write-Host "Created interactive HTML viewer on D: $htmlPath"
 
 # Git sync if inside repo
 Set-Location -Path "d:\anti"
