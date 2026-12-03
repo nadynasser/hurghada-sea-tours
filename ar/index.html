@@ -49,6 +49,12 @@
   <meta property="og:title" content="Hurghada Sea Tours | أفضل الرحلات البحرية والسنوركلينج في الغردقة">
   <meta property="og:description" content="جزيرة أورانج باي، السباحة مع الدلافين، وسنوركلينج الشعاب المرجانية مع توصيل مجاني وبدون دفع مسبق.">
   <meta property="og:image" content="https://hurghadaseatours.com/assets/images/hero/hero-hurghada-yacht.jpg">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@HurghadaSeaTour">
+  <meta name="twitter:title" content="Hurghada Sea Tours | أفضل الرحلات البحرية والسنوركلينج في الغردقة">
+  <meta name="twitter:description" content="احجز أجمل الرحلات البحرية في الغردقة: جزيرة أورانج باي، السباحة مع الدلافين، سنوركلينج الشعاب المرجانية، واليخوت الخاصة. دفع عند الوصول وتوصيل مجاني من الفندق.">
+  <meta name="twitter:image" content="https://hurghadaseatours.com/assets/images/hero/hero-hurghada-yacht.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -155,31 +161,47 @@
   </style>
   <link rel="preload" as="image" href="../assets/images/hero/hero-hurghada-yacht-mobile.webp" media="(max-width: 768px)" type="image/webp" fetchpriority="high">
   <link rel="preload" as="image" href="../assets/images/hero/hero-hurghada-yacht.webp" media="(min-width: 769px)" type="image/webp" fetchpriority="high">
-  <link rel="preload" as="style" href="../assets/css/main.css?v=20261203_v16" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="../assets/css/main.css?v=20261203_v16"></noscript>
+  <link rel="preload" as="style" href="../assets/css/main.css?v=20261203_v17" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../assets/css/main.css?v=20261203_v17"></noscript>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "TravelAgency",
-    "name": "Hurghada Sea Tours",
-    "url": "https://hurghadaseatours.com/ar/",
-    "telephone": "+201091705805",
-    "priceRange": "€20 - €150",
-    "currenciesAccepted": "EUR, USD, EGP",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Red Sea Promenade, Hurghada",
-      "addressLocality": "Hurghada",
-      "addressCountry": "EG"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "1480",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://hurghadaseatours.com/#organization",
+        "name": "Hurghada Sea Tours",
+        "url": "https://hurghadaseatours.com/",
+        "logo": "https://hurghadaseatours.com/assets/images/logo.jpg",
+        "sameAs": [
+          "https://wa.me/201091705805"
+        ]
+      },
+      {
+        "@type": "TravelAgency",
+        "name": "Hurghada Sea Tours",
+        "url": "https://hurghadaseatours.com/ar/",
+        "telephone": "+201091705805",
+        "priceRange": "€20 - €150",
+        "currenciesAccepted": "EUR, USD, EGP",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Red Sea Promenade, Hurghada",
+          "addressLocality": "Hurghada",
+          "addressCountry": "EG"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "1480",
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "logo": "https://hurghadaseatours.com/assets/images/logo.jpg",
+        "image": "https://hurghadaseatours.com/assets/images/hero/hero-hurghada-yacht.jpg"
+      }
+    ]
   }
   </script>
 </head>
@@ -314,7 +336,7 @@
         <!-- Tour 1 -->
         <article class="tour-card" data-category="island">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-orange-bay.jpg" alt="رحلة جزيرة أورانج باي الغردقة" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-orange-bay.webp"><img src="../assets/images/tours/tour-orange-bay.jpg" alt="رحلة جزيرة أورانج باي الغردقة" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat">رحلة جزر</span>
             <span class="card-badge-pickup">🚐 التوصيل مشمول</span>
           </div>
@@ -335,7 +357,7 @@
         <!-- Tour Hula Hula -->
         <article class="tour-card" data-category="island">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-hula-hula.jpg" alt="رحلة جزيرة هولا هولا الغردقة" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-hula-hula.webp"><img src="../assets/images/tours/tour-hula-hula.jpg" alt="رحلة جزيرة هولا هولا الغردقة" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat" style="background:#FFD166; color:#052646;">الأكثر طلباً 🔥</span>
             <span class="card-badge-pickup">🚐 التوصيل مشمول</span>
           </div>
@@ -356,7 +378,7 @@
         <!-- Tour 2 -->
         <article class="tour-card" data-category="dolphin">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-dolphin-house.jpg" alt="رحلة بيت الدلافين الغردقة" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-dolphin-house.webp"><img src="../assets/images/tours/tour-dolphin-house.jpg" alt="رحلة بيت الدلافين الغردقة" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat" style="background:#00B4DB; color:#fff;">دلافين</span>
             <span class="card-badge-pickup">🚐 التوصيل مشمول</span>
           </div>
@@ -377,7 +399,7 @@
         <!-- Tour 3 -->
         <article class="tour-card" data-category="snorkeling">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-snorkeling.jpg" alt="سنوركلينج الشعاب المرجانية الغردقة" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-snorkeling.webp"><img src="../assets/images/tours/tour-snorkeling.jpg" alt="سنوركلينج الشعاب المرجانية الغردقة" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat" style="background:#085EA8; color:#fff;">سنوركلينج</span>
             <span class="card-badge-pickup">🚐 التوصيل مشمول</span>
           </div>
@@ -398,7 +420,7 @@
         <!-- Tour 4 -->
         <article class="tour-card" data-category="submarine">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-semi-submarine.jpg" alt="الغواصة البحرية سيمي سبمارين الغردقة" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-semi-submarine.webp"><img src="../assets/images/tours/tour-semi-submarine.jpg" alt="الغواصة البحرية سيمي سبمارين الغردقة" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat">مثالية للعائلات</span>
             <span class="card-badge-pickup">🚐 التوصيل مشمول</span>
           </div>
@@ -419,7 +441,7 @@
         <!-- Tour: Paradise Island -->
         <article class="tour-card" data-category="island">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-paradise-island.jpg" alt="رحلة جزيرة بارادايس الغردقة VIP" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-paradise-island.webp"><img src="../assets/images/tours/tour-paradise-island.jpg" alt="رحلة جزيرة بارادايس الغردقة VIP" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat">رحلة جزر VIP</span>
             <span class="card-badge-pickup">🚐 التوصيل مشمول</span>
           </div>
@@ -440,7 +462,7 @@
         <!-- Tour: Mahmya Island -->
         <article class="tour-card tour-card-extra" data-category="island">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-mahmya-island.jpg" alt="رحلة جزيرة المحمية الفاخرة الغردقة" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-mahmya-island.webp"><img src="../assets/images/tours/tour-mahmya-island.jpg" alt="رحلة جزيرة المحمية الفاخرة الغردقة" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat" style="background:#052646; color:#FFD166;">إيكو لاكشري ⭐</span>
             <span class="card-badge-pickup">🚐 التوصيل مشمول</span>
           </div>
@@ -461,7 +483,7 @@
         <!-- Tour: Eden Island -->
         <article class="tour-card tour-card-extra" data-category="island">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-eden-island.jpg" alt="رحلة جزيرة إيدن أيلاند الغردقة" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-eden-island.webp"><img src="../assets/images/tours/tour-eden-island.jpg" alt="رحلة جزيرة إيدن أيلاند الغردقة" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat">شاطئ بوتيك</span>
             <span class="card-badge-pickup">🚐 التوصيل مشمول</span>
           </div>
@@ -482,7 +504,7 @@
         <!-- Tour: Utopia Island -->
         <article class="tour-card tour-card-extra" data-category="island">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-utopia-island.jpg" alt="رحلة جزيرة يوتوبيا والقارب الزجاجي سفاجا" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-utopia-island.webp"><img src="../assets/images/tours/tour-utopia-island.jpg" alt="رحلة جزيرة يوتوبيا والقارب الزجاجي سفاجا" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat">ظاهرة طبيعية</span>
             <span class="card-badge-pickup">🚐 التوصيل مشمول</span>
           </div>
@@ -503,7 +525,7 @@
         <!-- Tour: Scuba Diving -->
         <article class="tour-card tour-card-extra" data-category="snorkeling">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-scuba-diving.jpg" alt="رحلة الغوص دايسكفري للمبتدئين الغردقة" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-scuba-diving.webp"><img src="../assets/images/tours/tour-scuba-diving.jpg" alt="رحلة الغوص دايسكفري للمبتدئين الغردقة" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat" style="background:#0284C7; color:#FFFFFF;">مدربين معتمدين PADI</span>
             <span class="card-badge-pickup">🚐 التوصيل مشمول</span>
           </div>
@@ -524,7 +546,7 @@
         <!-- Tour: Sindbad Submarine -->
         <article class="tour-card tour-card-extra" data-category="submarine">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-sindbad-submarine.jpg" alt="غواصة سندباد الحقيقية 25 متر الغردقة" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-sindbad-submarine.webp"><img src="../assets/images/tours/tour-sindbad-submarine.jpg" alt="غواصة سندباد الحقيقية 25 متر الغردقة" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat" style="background:#052646; color:#FFD166;">غواصة حقيقية 🔥</span>
             <span class="card-badge-pickup">🚐 التوصيل مشمول</span>
           </div>
@@ -545,7 +567,7 @@
         <!-- Tour: Private Speedboat -->
         <article class="tour-card tour-card-extra" data-category="private">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-private-speedboat.jpg" alt="تأجير لانش سريع سبيد بوت خاص الغردقة" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-private-speedboat.webp"><img src="../assets/images/tours/tour-private-speedboat.jpg" alt="تأجير لانش سريع سبيد بوت خاص الغردقة" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat" style="background:#052646; color:#FFD166;">خاص VIP ⚡</span>
             <span class="card-badge-pickup">🚐 توصيل خاص VIP</span>
           </div>
@@ -566,7 +588,7 @@
         <!-- Tour: Parasailing -->
         <article class="tour-card tour-card-extra" data-category="adventure">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-parasailing.jpg" alt="براسيلينج البراشوت المائي وألعاب مائية الغردقة" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-parasailing.webp"><img src="../assets/images/tours/tour-parasailing.jpg" alt="براسيلينج البراشوت المائي وألعاب مائية الغردقة" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat" style="background:#FF5722; color:#fff;">إثارة ومغامرة 🪂</span>
             <span class="card-badge-pickup">🚐 التوصيل مشمول</span>
           </div>
@@ -587,7 +609,7 @@
         <!-- Tour: Fishing Trip -->
         <article class="tour-card tour-card-extra" data-category="adventure">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-fishing-trip.jpg" alt="رحلة صيد سمك بحرية باليخت الغردقة" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-fishing-trip.webp"><img src="../assets/images/tours/tour-fishing-trip.jpg" alt="رحلة صيد سمك بحرية باليخت الغردقة" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat">صيد تسقيط وجر</span>
             <span class="card-badge-pickup">🚐 التوصيل مشمول</span>
           </div>
@@ -608,7 +630,7 @@
         <!-- Tour: Sunset Cruise -->
         <article class="tour-card tour-card-extra" data-category="private">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-sunset-dinner.jpg" alt="رحلة عشاء رومانسي باليخت وقت الغروب الغردقة" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-sunset-dinner.webp"><img src="../assets/images/tours/tour-sunset-dinner.jpg" alt="رحلة عشاء رومانسي باليخت وقت الغروب الغردقة" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat" style="background:#673AB7; color:#fff;">رومانسية VIP 🌅</span>
             <span class="card-badge-pickup">🚐 توصيل VIP</span>
           </div>
@@ -629,7 +651,7 @@
         <!-- Tour: Horse Riding Beach -->
         <article class="tour-card tour-card-extra" data-category="adventure">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-horse-riding.jpg" alt="تجربة ركوب الخيل على شاطئ البحر الغردقة" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-horse-riding.webp"><img src="../assets/images/tours/tour-horse-riding.jpg" alt="تجربة ركوب الخيل على شاطئ البحر الغردقة" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat" style="background:#795548; color:#fff;">تجربة فريدة 🐎</span>
             <span class="card-badge-pickup">🚐 التوصيل مشمول</span>
           </div>

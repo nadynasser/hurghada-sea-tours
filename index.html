@@ -184,8 +184,8 @@
   </style>
   <link rel="preload" as="image" href="assets/images/hero/hero-hurghada-yacht-mobile.webp" media="(max-width: 768px)" type="image/webp" fetchpriority="high">
   <link rel="preload" as="image" href="assets/images/hero/hero-hurghada-yacht.webp" media="(min-width: 769px)" type="image/webp" fetchpriority="high">
-  <link rel="preload" as="style" href="assets/css/main.css?v=20261203_v16" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="assets/css/main.css?v=20261203_v16"></noscript>
+  <link rel="preload" as="style" href="assets/css/main.css?v=20261203_v17" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/main.css?v=20261203_v17"></noscript>
 
   <!-- ======================================================================
        2. GEO & AEO: Schema.org JSON-LD Structured Data
@@ -195,6 +195,16 @@
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://hurghadaseatours.com/#organization",
+        "name": "Hurghada Sea Tours",
+        "url": "https://hurghadaseatours.com/",
+        "logo": "https://hurghadaseatours.com/assets/images/logo.jpg",
+        "sameAs": [
+          "https://wa.me/201091705805"
+        ]
+      },
       {
         "@type": "TravelAgency",
         "@id": "https://hurghadaseatours.com/#agency",
@@ -243,7 +253,7 @@
             {
               "@type": "Offer",
               "itemOffered": {
-                "@type": "Trip",
+                "@type": "TouristTrip",
                 "name": "Orange Bay Island & Snorkeling Boat Cruise",
                 "description": "Full-day boat cruise to Orange Bay on Giftun Island with 2 snorkeling stops, buffet lunch, and beach time.",
                 "touristType": "Families, Couples, Snorkelers"
@@ -254,7 +264,7 @@
             {
               "@type": "Offer",
               "itemOffered": {
-                "@type": "Trip",
+                "@type": "TouristTrip",
                 "name": "Hula Hula Island & Snorkeling Cruise",
                 "description": "Full-day boat trip to Hula Hula Island on Giftun with water swings, 2 coral snorkeling stops, and buffet lunch.",
                 "touristType": "Families, Couples, Snorkelers"
@@ -265,7 +275,7 @@
             {
               "@type": "Offer",
               "itemOffered": {
-                "@type": "Trip",
+                "@type": "TouristTrip",
                 "name": "Dolphin House Adventure",
                 "description": "Morning speed cruise to natural dolphin habitats in Hurghada with swimming and snorkeling opportunities.",
                 "touristType": "Families, Adventure Lovers"
@@ -276,7 +286,7 @@
             {
               "@type": "Offer",
               "itemOffered": {
-                "@type": "Trip",
+                "@type": "TouristTrip",
                 "name": "Living Coral Reef & Marine Sanctuary",
                 "description": "Guided reef snorkeling boat tour at two pristine Red Sea coral plateaus with equipment and lunch.",
                 "touristType": "Snorkelers, Ocean Lovers"
@@ -287,7 +297,7 @@
             {
               "@type": "Offer",
               "itemOffered": {
-                "@type": "Trip",
+                "@type": "TouristTrip",
                 "name": "Semi-Submarine Underwater Observatory",
                 "description": "2-hour air-conditioned underwater cabin cruise 3 meters under the surface, ideal for families and non-swimmers.",
                 "touristType": "Families, All Ages"
@@ -560,7 +570,7 @@
         <!-- Tour Card 1: Orange Bay Island -->
         <article class="tour-card" data-category="island">
           <div class="tour-card-media">
-            <img src="assets/images/tours/tour-orange-bay.jpg" alt="Orange Bay Island wooden walkway and crystal turquoise water in Hurghada" width="800" height="600" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/images/tours/tour-orange-bay.webp"><img src="assets/images/tours/tour-orange-bay.jpg" alt="Orange Bay Island wooden walkway and crystal turquoise water in Hurghada" width="800" height="600" loading="lazy" decoding="async"></picture>
             <span class="card-badge-cat">Island Trip</span>
             <span class="card-badge-pickup">🚐 Pickup Included</span>
           </div>
@@ -594,7 +604,7 @@
         <!-- Tour Card: Hula Hula Island -->
         <article class="tour-card" data-category="island">
           <div class="tour-card-media">
-            <img src="assets/images/tours/tour-hula-hula.jpg" alt="Hula Hula Island tropical beach with water swings in Hurghada" width="800" height="600" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/images/tours/tour-hula-hula.webp"><img src="assets/images/tours/tour-hula-hula.jpg" alt="Hula Hula Island tropical beach with water swings in Hurghada" width="800" height="600" loading="lazy" decoding="async"></picture>
             <span class="card-badge-cat" style="background:#FFD166; color:#052646;">Trending New 🔥</span>
             <span class="card-badge-pickup">🚐 Pickup Included</span>
           </div>
@@ -628,7 +638,7 @@
         <!-- Tour Card 2: Dolphin House Adventure -->
         <article class="tour-card" data-category="dolphin">
           <div class="tour-card-media">
-            <img src="assets/images/tours/tour-dolphin-house.jpg" alt="Two wild dolphins jumping in turquoise Red Sea water near Hurghada Dolphin House" width="800" height="600" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/images/tours/tour-dolphin-house.webp"><img src="assets/images/tours/tour-dolphin-house.jpg" alt="Two wild dolphins jumping in turquoise Red Sea water near Hurghada Dolphin House" width="800" height="600" loading="lazy" decoding="async"></picture>
             <span class="card-badge-cat" style="background:#0284C7; color:#FFFFFF;">Dolphin Tour</span>
             <span class="card-badge-pickup">🚐 Pickup Included</span>
           </div>
@@ -662,7 +672,7 @@
         <!-- Tour Card 3: Snorkeling & Coral Reef -->
         <article class="tour-card" data-category="snorkeling">
           <div class="tour-card-media">
-            <img src="assets/images/tours/tour-snorkeling.jpg" alt="Snorkeler swimming above living colorful coral reef garden in Red Sea Hurghada" width="800" height="600" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/images/tours/tour-snorkeling.webp"><img src="assets/images/tours/tour-snorkeling.jpg" alt="Snorkeler swimming above living colorful coral reef garden in Red Sea Hurghada" width="800" height="600" loading="lazy" decoding="async"></picture>
             <span class="card-badge-cat" style="background:#085EA8; color:#fff;">Snorkeling</span>
             <span class="card-badge-pickup">🚐 Pickup Included</span>
           </div>
@@ -696,7 +706,7 @@
         <!-- Tour Card 4: Semi-Submarine -->
         <article class="tour-card" data-category="submarine">
           <div class="tour-card-media">
-            <img src="assets/images/tours/tour-semi-submarine.jpg" alt="Family looking through underwater observation windows in Hurghada semi-submarine" width="800" height="600" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/images/tours/tour-semi-submarine.webp"><img src="assets/images/tours/tour-semi-submarine.jpg" alt="Family looking through underwater observation windows in Hurghada semi-submarine" width="800" height="600" loading="lazy" decoding="async"></picture>
             <span class="card-badge-cat">Family Favorite</span>
             <span class="card-badge-pickup">🚐 Pickup Included</span>
           </div>
@@ -730,7 +740,7 @@
         <!-- Tour Card: Paradise Island -->
         <article class="tour-card" data-category="island">
           <div class="tour-card-media">
-            <img src="assets/images/tours/tour-paradise-island.jpg" alt="Paradise Island white sand beach and beach lounge in Hurghada" width="800" height="600" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/images/tours/tour-paradise-island.webp"><img src="assets/images/tours/tour-paradise-island.jpg" alt="Paradise Island white sand beach and beach lounge in Hurghada" width="800" height="600" loading="lazy" decoding="async"></picture>
             <span class="card-badge-cat">Island Trip</span>
             <span class="card-badge-pickup">🚐 Pickup Included</span>
           </div>
@@ -764,7 +774,7 @@
         <!-- Tour Card: Mahmya Island -->
         <article class="tour-card tour-card-extra" data-category="island">
           <div class="tour-card-media">
-            <img src="assets/images/tours/tour-mahmya-island.jpg" alt="Mahmya Island eco-luxury beach resort Giftun Hurghada" width="800" height="600" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/images/tours/tour-mahmya-island.webp"><img src="assets/images/tours/tour-mahmya-island.jpg" alt="Mahmya Island eco-luxury beach resort Giftun Hurghada" width="800" height="600" loading="lazy" decoding="async"></picture>
             <span class="card-badge-cat" style="background:#052646; color:#FFD166;">Eco-Luxury ⭐</span>
             <span class="card-badge-pickup">🚐 Pickup Included</span>
           </div>
@@ -798,7 +808,7 @@
         <!-- Tour Card: Eden Island -->
         <article class="tour-card tour-card-extra" data-category="island">
           <div class="tour-card-media">
-            <img src="assets/images/tours/tour-eden-island.jpg" alt="Eden Island boutique beach club Hurghada" width="800" height="600" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/images/tours/tour-eden-island.webp"><img src="assets/images/tours/tour-eden-island.jpg" alt="Eden Island boutique beach club Hurghada" width="800" height="600" loading="lazy" decoding="async"></picture>
             <span class="card-badge-cat">Boutique Island</span>
             <span class="card-badge-pickup">🚐 Pickup Included</span>
           </div>
@@ -832,7 +842,7 @@
         <!-- Tour Card: Utopia Island -->
         <article class="tour-card tour-card-extra" data-category="island">
           <div class="tour-card-media">
-            <img src="assets/images/tours/tour-utopia-island.jpg" alt="Utopia Island sandbar in Safaga Red Sea" width="800" height="600" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/images/tours/tour-utopia-island.webp"><img src="assets/images/tours/tour-utopia-island.jpg" alt="Utopia Island sandbar in Safaga Red Sea" width="800" height="600" loading="lazy" decoding="async"></picture>
             <span class="card-badge-cat">Natural Wonder</span>
             <span class="card-badge-pickup">🚐 Pickup Included</span>
           </div>
@@ -866,7 +876,7 @@
         <!-- Tour Card: Scuba Diving -->
         <article class="tour-card tour-card-extra" data-category="snorkeling">
           <div class="tour-card-media">
-            <img src="assets/images/tours/tour-scuba-diving.jpg" alt="Diver swimming next to vibrant coral reef in Hurghada Red Sea" width="800" height="600" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/images/tours/tour-scuba-diving.webp"><img src="assets/images/tours/tour-scuba-diving.jpg" alt="Diver swimming next to vibrant coral reef in Hurghada Red Sea" width="800" height="600" loading="lazy" decoding="async"></picture>
             <span class="card-badge-cat" style="background:#0284C7; color:#FFFFFF;">PADI Certified</span>
             <span class="card-badge-pickup">🚐 Pickup Included</span>
           </div>
@@ -900,7 +910,7 @@
         <!-- Tour Card: Sindbad Submarine -->
         <article class="tour-card tour-card-extra" data-category="submarine">
           <div class="tour-card-media">
-            <img src="assets/images/tours/tour-sindbad-submarine.jpg" alt="Sindbad Real Submarine descending underwater in Hurghada" width="800" height="600" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/images/tours/tour-sindbad-submarine.webp"><img src="assets/images/tours/tour-sindbad-submarine.jpg" alt="Sindbad Real Submarine descending underwater in Hurghada" width="800" height="600" loading="lazy" decoding="async"></picture>
             <span class="card-badge-cat" style="background:#052646; color:#FFD166;">Real Submarine 🔥</span>
             <span class="card-badge-pickup">🚐 Pickup Included</span>
           </div>
@@ -934,7 +944,7 @@
         <!-- Tour Card: Private Speedboat -->
         <article class="tour-card tour-card-extra" data-category="private">
           <div class="tour-card-media">
-            <img src="assets/images/tours/tour-private-speedboat.jpg" alt="Fast private speedboat cruising along Hurghada Red Sea coastline" width="800" height="600" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/images/tours/tour-private-speedboat.webp"><img src="assets/images/tours/tour-private-speedboat.jpg" alt="Fast private speedboat cruising along Hurghada Red Sea coastline" width="800" height="600" loading="lazy" decoding="async"></picture>
             <span class="card-badge-cat" style="background:#052646; color:#FFD166;">Private VIP ⚡</span>
             <span class="card-badge-pickup">🚐 VIP Pickup</span>
           </div>
@@ -968,7 +978,7 @@
         <!-- Tour Card: Parasailing -->
         <article class="tour-card tour-card-extra" data-category="adventure">
           <div class="tour-card-media">
-            <img src="assets/images/tours/tour-parasailing.jpg" alt="Parasailing parachute over Hurghada Red Sea" width="800" height="600" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/images/tours/tour-parasailing.webp"><img src="assets/images/tours/tour-parasailing.jpg" alt="Parasailing parachute over Hurghada Red Sea" width="800" height="600" loading="lazy" decoding="async"></picture>
             <span class="card-badge-cat" style="background:#FF5722; color:#fff;">Extreme Fun 🪂</span>
             <span class="card-badge-pickup">🚐 Pickup Included</span>
           </div>
@@ -1002,7 +1012,7 @@
         <!-- Tour Card: Fishing Trip -->
         <article class="tour-card tour-card-extra" data-category="adventure">
           <div class="tour-card-media">
-            <img src="assets/images/tours/tour-fishing-trip.jpg" alt="Deep sea fishing boat in Red Sea Hurghada" width="800" height="600" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/images/tours/tour-fishing-trip.webp"><img src="assets/images/tours/tour-fishing-trip.jpg" alt="Deep sea fishing boat in Red Sea Hurghada" width="800" height="600" loading="lazy" decoding="async"></picture>
             <span class="card-badge-cat">Trolling &amp; Bottom</span>
             <span class="card-badge-pickup">🚐 Pickup Included</span>
           </div>
@@ -1036,7 +1046,7 @@
         <!-- Tour Card: Sunset Cruise -->
         <article class="tour-card tour-card-extra" data-category="private">
           <div class="tour-card-media">
-            <img src="assets/images/tours/tour-sunset-dinner.jpg" alt="Luxury yacht sunset dinner cruise in Hurghada Red Sea" width="800" height="600" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/images/tours/tour-sunset-dinner.webp"><img src="assets/images/tours/tour-sunset-dinner.jpg" alt="Luxury yacht sunset dinner cruise in Hurghada Red Sea" width="800" height="600" loading="lazy" decoding="async"></picture>
             <span class="card-badge-cat" style="background:#673AB7; color:#fff;">Romantic VIP 🌅</span>
             <span class="card-badge-pickup">🚐 VIP Pickup</span>
           </div>
@@ -1070,7 +1080,7 @@
         <!-- Tour Card: Horse Riding Beach -->
         <article class="tour-card tour-card-extra" data-category="adventure">
           <div class="tour-card-media">
-            <img src="assets/images/tours/tour-horse-riding.jpg" alt="Horseback riding along the beach and swimming in the Red Sea Hurghada" width="800" height="600" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/images/tours/tour-horse-riding.webp"><img src="assets/images/tours/tour-horse-riding.jpg" alt="Horseback riding along the beach and swimming in the Red Sea Hurghada" width="800" height="600" loading="lazy" decoding="async"></picture>
             <span class="card-badge-cat" style="background:#795548; color:#fff;">Unique Experience 🐎</span>
             <span class="card-badge-pickup">🚐 Pickup Included</span>
           </div>
@@ -1376,6 +1386,8 @@
           <h3>Explore Hurghada</h3>
           <ul class="footer-links">
             <li><a href="articles/">Snorkeling &amp; Island Guides</a></li>
+            <li><a href="articles/private-speedboat-vs-yacht-charter-hurghada">Speedboat vs Yacht Guide</a></li>
+            <li><a href="articles/semi-submarine-hurghada-family-guide">Semi-Submarine Family Guide</a></li>
             <li><a href="#features">What's Always Included</a></li>
             <li><a href="#reviews">Guest Reviews &amp; Stories</a></li>
             <li><a href="#faq">Frequently Asked Questions</a></li>

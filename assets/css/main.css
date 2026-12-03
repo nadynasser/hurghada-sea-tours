@@ -677,6 +677,12 @@ button {
   background: #E2E8F0;
 }
 
+.tour-card-media picture {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 .tour-card-media img {
   width: 100%;
   height: 100%;
@@ -807,7 +813,7 @@ button {
    ========================================================================== */
 .vip-banner {
   background: var(--navy-dark);
-  background-image: linear-gradient(90deg, rgba(5, 38, 70, 0.92) 0%, rgba(5, 38, 70, 0.6) 100%), url('../images/banners/banner-private-charter.jpg');
+  background-image: linear-gradient(90deg, rgba(5, 38, 70, 0.92) 0%, rgba(5, 38, 70, 0.6) 100%), url('../images/banners/banner-private-charter.webp');
   background-size: cover;
   background-position: center;
   border-radius: var(--radius-lg);
@@ -1650,7 +1656,7 @@ button {
 }
 
 html[dir="rtl"] .vip-banner {
-  background-image: linear-gradient(270deg, rgba(5, 38, 70, 0.94) 0%, rgba(5, 38, 70, 0.65) 100%), url('../images/banners/banner-private-charter.jpg');
+  background-image: linear-gradient(270deg, rgba(5, 38, 70, 0.94) 0%, rgba(5, 38, 70, 0.65) 100%), url('../images/banners/banner-private-charter.webp');
 }
 
 /* ==========================================================================

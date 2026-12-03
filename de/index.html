@@ -30,8 +30,8 @@
     })();
   </script>
 
-  <title>Hurghada Sea Tours | Die besten Bootstouren &amp; Schnorchelausflüge im Roten Meer</title>
-  <meta name="description" content="Buchen Sie unvergessliche Bootstouren in Hurghada: Orange Bay Insel, Delfin-Schwimmen, Schnorcheln an Korallenriffen und private Yachten. Kostenlose Hotelabholung, Zahlung vor Ort &amp; WhatsApp-Service.">
+  <title>Hurghada Sea Tours | Bootstouren &amp; Schnorcheln</title>
+  <meta name="description" content="Bootstouren &amp; Schnorcheln in Hurghada: Orange Bay, Delfin-Schwimmen &amp; Privatyachten. Kostenlose Abholung, Zahlung vor Ort.">
   <meta name="keywords" content="Bootstour Hurghada, Ausflüge Hurghada, Orange Bay Insel, Schnorcheln Rotes Meer, Delfintour Hurghada, Privatyacht Hurghada">
   <link rel="canonical" href="https://hurghadaseatours.com/de/">
 
@@ -49,6 +49,12 @@
   <meta property="og:title" content="Hurghada Sea Tours | Bootstouren &amp; Schnorchelausflüge im Roten Meer">
   <meta property="og:description" content="Orange Bay Insel, Schwimmen mit wilden Delfinen, Schnorcheln an bunten Riffen und private Yachten.">
   <meta property="og:image" content="https://hurghadaseatours.com/assets/images/hero/hero-hurghada-yacht.jpg">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@HurghadaSeaTour">
+  <meta name="twitter:title" content="Hurghada Sea Tours | Bootstouren &amp; Schnorcheln">
+  <meta name="twitter:description" content="Bootstouren &amp; Schnorcheln in Hurghada: Orange Bay, Delfin-Schwimmen &amp; Privatyachten. Kostenlose Abholung, Zahlung vor Ort.">
+  <meta name="twitter:image" content="https://hurghadaseatours.com/assets/images/hero/hero-hurghada-yacht.jpg">
   <style id="critical-css">
     :root{--primary-navy:#085EA8;--navy-dark:#052646;--cyan-turquoise:#00B4DB;--cyan-hover:#0099bb;--sun-yellow:#FFD166;--sun-yellow-hover:#f5be38;--wa-green:#25D366;--wa-green-hover:#1ebd5a;--bg-page:#F8FAFC;--bg-card:#FFFFFF;--text-main:#1E293B;--text-muted:#475569;--border-light:#E2E8F0;--border-card:#E0EFFE;--ff-headings:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;--ff-body:'Inter',system-ui,-apple-system,sans-serif;--ff-script:'Caveat',cursive;--radius-sm:8px;--radius-md:14px;--radius-pill:9999px;--shadow-sm:0 2px 8px rgba(8,94,168,.06);--shadow-md:0 8px 24px rgba(8,94,168,.1);--shadow-lg:0 16px 36px rgba(8,94,168,.14);--transition:all .25s cubic-bezier(.16,1,.3,1)}
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -150,31 +156,47 @@
   </style>
   <link rel="preload" as="image" href="../assets/images/hero/hero-hurghada-yacht-mobile.webp" media="(max-width: 768px)" type="image/webp" fetchpriority="high">
   <link rel="preload" as="image" href="../assets/images/hero/hero-hurghada-yacht.webp" media="(min-width: 769px)" type="image/webp" fetchpriority="high">
-  <link rel="preload" as="style" href="../assets/css/main.css?v=20261203_v16" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="../assets/css/main.css?v=20261203_v16"></noscript>
+  <link rel="preload" as="style" href="../assets/css/main.css?v=20261203_v17" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../assets/css/main.css?v=20261203_v17"></noscript>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "TravelAgency",
-    "name": "Hurghada Sea Tours",
-    "url": "https://hurghadaseatours.com/de/",
-    "telephone": "+201091705805",
-    "priceRange": "€20 - €150",
-    "currenciesAccepted": "EUR, USD, EGP",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Red Sea Promenade, Hurghada",
-      "addressLocality": "Hurghada",
-      "addressCountry": "EG"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "1480",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://hurghadaseatours.com/#organization",
+        "name": "Hurghada Sea Tours",
+        "url": "https://hurghadaseatours.com/",
+        "logo": "https://hurghadaseatours.com/assets/images/logo.jpg",
+        "sameAs": [
+          "https://wa.me/201091705805"
+        ]
+      },
+      {
+        "@type": "TravelAgency",
+        "name": "Hurghada Sea Tours",
+        "url": "https://hurghadaseatours.com/de/",
+        "telephone": "+201091705805",
+        "priceRange": "€20 - €150",
+        "currenciesAccepted": "EUR, USD, EGP",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Red Sea Promenade, Hurghada",
+          "addressLocality": "Hurghada",
+          "addressCountry": "EG"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "1480",
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "logo": "https://hurghadaseatours.com/assets/images/logo.jpg",
+        "image": "https://hurghadaseatours.com/assets/images/hero/hero-hurghada-yacht.jpg"
+      }
+    ]
   }
   </script>
 </head>
@@ -291,7 +313,7 @@
         <!-- Tour 1 -->
         <article class="tour-card" data-category="island">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-orange-bay.jpg" alt="Orange Bay Insel Bootstour Hurghada" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-orange-bay.webp"><img src="../assets/images/tours/tour-orange-bay.jpg" alt="Orange Bay Insel Bootstour Hurghada" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat">Insel-Tour</span>
             <span class="card-badge-pickup">🚐 Transfer inklusive</span>
           </div>
@@ -312,7 +334,7 @@
         <!-- Tour Hula Hula -->
         <article class="tour-card" data-category="island">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-hula-hula.jpg" alt="Hula Hula Insel Bootstour Hurghada" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-hula-hula.webp"><img src="../assets/images/tours/tour-hula-hula.jpg" alt="Hula Hula Insel Bootstour Hurghada" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat" style="background:#FFD166; color:#052646;">Sehr Beliebt 🔥</span>
             <span class="card-badge-pickup">🚐 Transfer inklusive</span>
           </div>
@@ -333,7 +355,7 @@
         <!-- Tour 2 -->
         <article class="tour-card" data-category="dolphin">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-dolphin-house.jpg" alt="Delfintour Hurghada Dolphin House" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-dolphin-house.webp"><img src="../assets/images/tours/tour-dolphin-house.jpg" alt="Delfintour Hurghada Dolphin House" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat" style="background:#00B4DB; color:#fff;">Delfin-Tour</span>
             <span class="card-badge-pickup">🚐 Transfer inklusive</span>
           </div>
@@ -354,7 +376,7 @@
         <!-- Tour 3 -->
         <article class="tour-card" data-category="snorkeling">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-snorkeling.jpg" alt="Schnorchelausflug Rotes Meer Hurghada" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-snorkeling.webp"><img src="../assets/images/tours/tour-snorkeling.jpg" alt="Schnorchelausflug Rotes Meer Hurghada" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat" style="background:#085EA8; color:#fff;">Schnorcheln</span>
             <span class="card-badge-pickup">🚐 Transfer inklusive</span>
           </div>
@@ -375,7 +397,7 @@
         <!-- Tour 4 -->
         <article class="tour-card" data-category="submarine">
           <div class="tour-card-media">
-            <img src="../assets/images/tours/tour-semi-submarine.jpg" alt="Semi-U-Boot Hurghada Unterwasserwelt" width="800" height="600" loading="lazy">
+            <picture><source type="image/webp" srcset="../assets/images/tours/tour-semi-submarine.webp"><img src="../assets/images/tours/tour-semi-submarine.jpg" alt="Semi-U-Boot Hurghada Unterwasserwelt" width="800" height="600" loading="lazy"></picture>
             <span class="card-badge-cat">Familientipp</span>
             <span class="card-badge-pickup">🚐 Transfer inklusive</span>
           </div>
