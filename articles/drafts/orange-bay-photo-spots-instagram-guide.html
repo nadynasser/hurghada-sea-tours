@@ -4,12 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; img-src 'self' https: data: blob:; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://*.cloudflareinsights.com https://*.tile.openstreetmap.org https://nominatim.openstreetmap.org; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://wa.me;">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-59LZTV47"></script>
+  <!-- Google Tag Manager (Deferred post-LCP) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    (function(){
+      var loaded = false;
+      function loadGTM() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-59LZTV47';
+        document.head.appendChild(s);
+      }
+      ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(function(e){
+        window.addEventListener(e, loadGTM, { passive: true, once: true });
+      });
+      if (document.readyState === 'complete') {
+        setTimeout(loadGTM, 2600);
+      } else {
+        window.addEventListener('load', function(){ setTimeout(loadGTM, 2600); }, { once: true });
+      }
+    })();
   </script>
   <title>Orange Bay Hurghada: Best Photo Spots &amp; Instagram Tips</title>
   <meta name="description" content="Capture stunning turquoise water photos at Orange Bay Island: wooden swings, sandbank viewpoints, best lighting hours &amp; drone guidelines.">
