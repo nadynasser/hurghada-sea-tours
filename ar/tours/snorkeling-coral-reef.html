@@ -246,6 +246,10 @@
 
           <form action="#booking-form">
             <div class="booking-field">
+              <label for="bookNameAr">👤 اسم صاحب الحجز</label>
+              <input type="text" id="bookNameAr" class="booking-input" required placeholder="مثال: أحمد محمد">
+            </div>
+            <div class="booking-field">
               <label for="snDateAr">تاريخ الرحلة</label>
               <input type="date" id="snDateAr" class="booking-input" required min="2026-12-01" value="2026-12-01">
             </div>
@@ -278,14 +282,19 @@
               <span class="location-picker-hint">اضغط على زر (تحديد موقعي) لمشاركة موقع فندقك/منتجعك بدقة</span>
             </div>
 
+                        <div class="booking-field">
+              <label for="bookRoomAr">🚪 رقم الغرفة <span class="booking-room-badge">إذا كنت بالفندق</span></label>
+              <input type="text" id="bookRoomAr" class="booking-input" placeholder="مثال: غرفة 204 أو فيلا 12">
+            </div>
+
             <div class="booking-field booking-grid-2">
               <div>
-                <label for="bookRoomAr">🚪 رقم الغرفة <span class="booking-room-badge">إذا كنت بالفندق</span></label>
-                <input type="text" id="bookRoomAr" class="booking-input" placeholder="مثال: غرفة 204 أو فيلا 12">
+                <label for="bookPhoneAr">📞 رقم للتواصل (يفضل رقم مصري)</label>
+                <input type="tel" id="bookPhoneAr" class="booking-input" dir="ltr" required placeholder="مثال: 010xxxxxxxx">
               </div>
               <div>
-                <label for="bookBackupPhoneAr">📱 واتساب/هاتف احتياطي للمندوب</label>
-                <input type="tel" id="bookBackupPhoneAr" class="booking-input" dir="rtl" placeholder="010xxxxxxxx (اختياري)">
+                <label for="bookWhatsappAr">💬 رقم الواتساب</label>
+                <input type="tel" id="bookWhatsappAr" class="booking-input" dir="ltr" required placeholder="مثال: +20 10xxxxxxxx">
               </div>
             </div>
 
@@ -324,7 +333,7 @@
     </a>
   </div>
 
-  <script src="../../assets/js/whatsapp-router.js?v=20261130_v9"></script>
-  <script src="../../assets/js/main.js?v=20261130_v10"></script>
+  <script src="../../assets/js/whatsapp-router.js?v=20261203_v10"></script>
+  <script src="../../assets/js/main.js?v=20261203_v11"></script>
 </body>
 </html>

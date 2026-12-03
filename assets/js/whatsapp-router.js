@@ -495,6 +495,9 @@
         || document.querySelector('.booking-sidebar form, form#booking-form, form[action*="wa.me"]');
       const root = scopeForm || document;
 
+      const nameEl = root.querySelector('#bookName, #bookNameAr, #bookNameDe, #bookNameRu, #bookNamePl, input[name*="guest_name"], input[name*="full_name"]')
+        || document.querySelector('#bookName, #bookNameAr, #bookNameDe, #bookNameRu, #bookNamePl');
+
       const dateEl = root.querySelector('input[type="date"]')
         || document.querySelector('input[type="date"], #bookDate, #bookDateDe, #bookDateRu, #bookDatePl, #bookDateAr');
 
@@ -503,11 +506,17 @@
         || allSelects[0] || null;
       const kidsEl = root.querySelector('#bookChildren, #bookChildrenDe, #bookKidsRu, #bookKidsPl, #bookKidsAr, #dKidsAr, #subKidsAr, #snKidsAr, #dKidsPl, #subKidsPl, #snKidsPl, #dKidsRu, #subKidsRu, #snKidsRu, #bKids, #snorkKids, #subKids')
         || allSelects[1] || null;
-      const hotelEl = root.querySelector('#bookHotel, #bookHotelDe, #bookHotelRu, #bookHotelPl, #bookHotelAr, #dHotelRu, #subHotelRu, #snHotelRu, #dHotelPl, #subHotelPl, #snHotelPl, #bHotel, #snorkHotel, #subHotel, #bookLocation, input[name*="hotel"], input[name*="location"], input[type="text"]')
+      const hotelEl = root.querySelector('#bookHotel, #bookHotelDe, #bookHotelRu, #bookHotelPl, #bookHotelAr, #dHotelRu, #subHotelRu, #snHotelRu, #dHotelPl, #subHotelPl, #snHotelPl, #bHotel, #snorkHotel, #subHotel, #bookLocation, input[name*="hotel"], input[name*="location"], .location-picker-group input[type="text"]')
         || document.querySelector('#bookHotel, #bookHotelDe, #bookHotelRu, #bookHotelPl, #bookHotelAr, #dHotelRu, #subHotelRu, #snHotelRu, #dHotelPl, #subHotelPl, #snHotelPl, #bookLocation, input[name*="hotel"], input[name*="location"]');
 
       const roomEl = root.querySelector('#bookRoom, #bookRoomAr, #bookRoomDe, #bookRoomRu, #bookRoomPl, input[name*="room"], input[id*="Room"]')
         || document.querySelector('#bookRoom, #bookRoomAr, #bookRoomDe, #bookRoomRu, #bookRoomPl');
+
+      const phoneEl = root.querySelector('#bookPhone, #bookPhoneAr, #bookPhoneDe, #bookPhoneRu, #bookPhonePl, input[name*="contact_phone"]')
+        || document.querySelector('#bookPhone, #bookPhoneAr, #bookPhoneDe, #bookPhoneRu, #bookPhonePl');
+
+      const whatsappEl = root.querySelector('#bookWhatsapp, #bookWhatsappAr, #bookWhatsappDe, #bookWhatsappRu, #bookWhatsappPl, input[name*="whatsapp"]')
+        || document.querySelector('#bookWhatsapp, #bookWhatsappAr, #bookWhatsappDe, #bookWhatsappRu, #bookWhatsappPl');
 
       const backupPhoneEl = root.querySelector('#bookBackupPhone, #bookBackupPhoneAr, #bookBackupPhoneDe, #bookBackupPhoneRu, #bookBackupPhonePl, input[name*="backup"], input[id*="Backup"]')
         || document.querySelector('#bookBackupPhone, #bookBackupPhoneAr, #bookBackupPhoneDe, #bookBackupPhoneRu, #bookBackupPhonePl');
@@ -515,12 +524,15 @@
       const locVal = hotelEl && hotelEl.value ? hotelEl.value.trim() : null;
 
       return {
+        name: nameEl && nameEl.value ? nameEl.value.trim() : null,
         date: dateEl && dateEl.value ? dateEl.value.trim() : null,
         adults: adultsEl ? (adultsEl.options[adultsEl.selectedIndex]?.text || adultsEl.value) : null,
         kids: kidsEl && kidsEl.value !== '0' ? (kidsEl.options[kidsEl.selectedIndex]?.text || kidsEl.value) : null,
         hotel: locVal,
         location: locVal,
         room: roomEl && roomEl.value ? roomEl.value.trim() : null,
+        phone: phoneEl && phoneEl.value ? phoneEl.value.trim() : null,
+        whatsapp: whatsappEl && whatsappEl.value ? whatsappEl.value.trim() : null,
         backupPhone: backupPhoneEl && backupPhoneEl.value ? backupPhoneEl.value.trim() : null
       };
     }
@@ -545,7 +557,7 @@
 
       // 1. Detailed booking message if form fields or specific tour are present
       if (targetProduct) {
-        const hasFormInputs = Boolean(form.date || form.hotel || form.location);
+        const hasFormInputs = Boolean(form.name || form.date || form.hotel || form.location || form.phone || form.whatsapp);
         const loc = form.location || form.hotel || '';
 
         // Smart Booking Date - check urgent tomorrow flag (after 4:00 PM Egypt time)
@@ -576,7 +588,9 @@
 
         if (currentLang === 'ar') {
           if (hasFormInputs) {
-            let msg = `مرحباً Hurghada Sea Tours! أود حجز رحلة:\n🏖️ الرحلة: ${targetProduct} (${targetPrice || ''})\n`;
+            let msg = `مرحباً Hurghada Sea Tours! أود حجز رحلة:\n`;
+            if (form.name) msg += `👤 اسم صاحب الحجز: ${form.name}\n`;
+            msg += `🏖️ الرحلة: ${targetProduct} (${targetPrice || ''})\n`;
             if (travelDateStr) msg += `📅 تاريخ الرحلة: ${travelDateStr}\n`;
             if (form.adults) msg += `👥 البالغين: ${form.adults}\n`;
             if (form.kids && form.kids !== '0') msg += `🧒 الأطفال (أقل من 6 سنوات): ${form.kids} (الرضع تحت سنتين مجاناً)\n`;
@@ -586,7 +600,9 @@
               msg += `📍 موقع الاستقبال: (سأرسل لكم اللوكيشن أو اسم الفندق هنا 📎)\n`;
             }
             if (form.room) msg += `🚪 رقم الغرفة: ${form.room}\n`;
-            if (form.backupPhone) msg += `📱 واتساب/هاتف احتياطي للمندوب: ${form.backupPhone}\n`;
+            if (form.phone) msg += `📞 رقم للتواصل (يفضل مصري): ${form.phone}\n`;
+            if (form.whatsapp) msg += `💬 رقم الواتساب: ${form.whatsapp}\n`;
+            if (form.backupPhone) msg += `📱 رقم احتياطي: ${form.backupPhone}\n`;
             msg += `يرجى تأكيد الحجز وميعاد التوصيل.`;
             return msg;
           }
@@ -595,7 +611,9 @@
 
         if (currentLang === 'de') {
           if (hasFormInputs) {
-            let msg = `Hallo Hurghada Sea Tours! Ich möchte folgenden Ausflug buchen:\n🏖️ Ausflug: ${targetProduct} (${targetPrice || ''})\n`;
+            let msg = `Hallo Hurghada Sea Tours! Ich möchte folgenden Ausflug buchen:\n`;
+            if (form.name) msg += `👤 Name (Buchungsinhaber): ${form.name}\n`;
+            msg += `🏖️ Ausflug: ${targetProduct} (${targetPrice || ''})\n`;
             if (travelDateStr) msg += `📅 Reisedatum: ${travelDateStr}\n`;
             if (form.adults) msg += `👥 Erwachsene: ${form.adults}\n`;
             if (form.kids && form.kids !== '0') msg += `🧒 Kinder (unter 6 Jahre): ${form.kids} (unter 2 Jahre kostenlos)\n`;
@@ -605,7 +623,9 @@
               msg += `📍 Abholort: (Ich sende meinen Standort / Hotelnamen hier 📎)\n`;
             }
             if (form.room) msg += `🚪 Zimmernummer: ${form.room}\n`;
-            if (form.backupPhone) msg += `📱 Backup-WhatsApp/Telefon: ${form.backupPhone}\n`;
+            if (form.phone) msg += `📞 Telefonnummer (Ägyptische Nr. bevorzugt): ${form.phone}\n`;
+            if (form.whatsapp) msg += `💬 WhatsApp-Nummer: ${form.whatsapp}\n`;
+            if (form.backupPhone) msg += `📱 Backup-Telefon: ${form.backupPhone}\n`;
             msg += `Bitte prüfen Sie die Verfügbarkeit für unsere Reisedaten und bestätigen Sie die Abholung.`;
             return msg;
           }
@@ -614,7 +634,9 @@
 
         if (currentLang === 'ru') {
           if (hasFormInputs) {
-            let msg = `Здравствуйте, Hurghada Sea Tours! Я хочу забронировать:\n🏖️ Экскурсия: ${targetProduct} (${targetPrice || ''})\n`;
+            let msg = `Здравствуйте, Hurghada Sea Tours! Я хочу забронировать:\n`;
+            if (form.name) msg += `👤 Имя (на кого бронь): ${form.name}\n`;
+            msg += `🏖️ Экскурсия: ${targetProduct} (${targetPrice || ''})\n`;
             if (travelDateStr) msg += `📅 Дата поездки: ${travelDateStr}\n`;
             if (form.adults) msg += `👥 Взрослые: ${form.adults}\n`;
             if (form.kids && form.kids !== '0') msg += `🧒 Дети (до 6 лет): ${form.kids} (до 2 лет бесплатно)\n`;
@@ -624,7 +646,9 @@
               msg += `📍 Локация для трансфера: (Я отправлю отель или геопозицию здесь 📎)\n`;
             }
             if (form.room) msg += `🚪 Номер комнаты: ${form.room}\n`;
-            if (form.backupPhone) msg += `📱 Запасной WhatsApp/телефон: ${form.backupPhone}\n`;
+            if (form.phone) msg += `📞 Контактный телефон (желательно египетский): ${form.phone}\n`;
+            if (form.whatsapp) msg += `💬 Номер WhatsApp: ${form.whatsapp}\n`;
+            if (form.backupPhone) msg += `📱 Запасной телефон: ${form.backupPhone}\n`;
             msg += `Пожалуйста, проверьте наличие мест на наши даты и подтвердите трансфер из отеля.`;
             return msg;
           }
@@ -633,7 +657,9 @@
 
         if (currentLang === 'pl') {
           if (hasFormInputs) {
-            let msg = `Cześć Hurghada Sea Tours! Chciałbym zarezerwować wycieczkę:\n🏖️ Wycieczka: ${targetProduct} (${targetPrice || ''})\n`;
+            let msg = `Cześć Hurghada Sea Tours! Chciałbym zarezerwować wycieczkę:\n`;
+            if (form.name) msg += `👤 Imię i nazwisko (Rezerwujący): ${form.name}\n`;
+            msg += `🏖️ Wycieczka: ${targetProduct} (${targetPrice || ''})\n`;
             if (travelDateStr) msg += `📅 Data rejsu: ${travelDateStr}\n`;
             if (form.adults) msg += `👥 Dorośli: ${form.adults}\n`;
             if (form.kids && form.kids !== '0') msg += `🧒 Dzieci (poniżej 6 lat): ${form.kids} (do 2 lat gratis)\n`;
@@ -643,7 +669,9 @@
               msg += `📍 Lokalizacja: (Wyślę nazwę hotelu lub pinezkę tutaj 📎)\n`;
             }
             if (form.room) msg += `🚪 Numer pokoju: ${form.room}\n`;
-            if (form.backupPhone) msg += `📱 Zapasowy WhatsApp/telefon: ${form.backupPhone}\n`;
+            if (form.phone) msg += `📞 Numer kontaktowy (preferowany egipski): ${form.phone}\n`;
+            if (form.whatsapp) msg += `💬 Numer WhatsApp: ${form.whatsapp}\n`;
+            if (form.backupPhone) msg += `📱 Zapasowy telefon: ${form.backupPhone}\n`;
             msg += `Proszę o sprawdzenie dostępności na wybrane terminy i potwierdzenie transferu.`;
             return msg;
           }
@@ -652,7 +680,9 @@
 
         // English default
         if (hasFormInputs) {
-          let msg = `Hi Hurghada Sea Tours! I would like to book:\n🏖️ Tour: ${targetProduct} (${targetPrice || ''})\n`;
+          let msg = `Hi Hurghada Sea Tours! I would like to book:\n`;
+          if (form.name) msg += `👤 Booking Name: ${form.name}\n`;
+          msg += `🏖️ Tour: ${targetProduct} (${targetPrice || ''})\n`;
           if (travelDateStr) msg += `📅 Travel Date: ${travelDateStr}\n`;
           if (form.adults) msg += `👥 Adults: ${form.adults}\n`;
           if (form.kids && form.kids !== '0') msg += `🧒 Children (Under 6): ${form.kids} (Infants under 2 Free)\n`;
@@ -662,7 +692,9 @@
             msg += `📍 Pickup Location: (I will send my hotel / live location here 📎)\n`;
           }
           if (form.room) msg += `🚪 Room Number: ${form.room}\n`;
-          if (form.backupPhone) msg += `📱 Backup WhatsApp / Phone: ${form.backupPhone}\n`;
+          if (form.phone) msg += `📞 Contact Phone (Egyptian No. Preferred): ${form.phone}\n`;
+          if (form.whatsapp) msg += `💬 WhatsApp Number: ${form.whatsapp}\n`;
+          if (form.backupPhone) msg += `📱 Backup Phone: ${form.backupPhone}\n`;
           msg += `Please check availability and confirm booking details with hotel pickup.`;
           return msg;
         }

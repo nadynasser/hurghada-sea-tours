@@ -298,6 +298,10 @@
 
           <form action="#booking-form">
             <div class="booking-field">
+              <label for="bookNameDe">👤 Vollständiger Name (Buchungsinhaber)</label>
+              <input type="text" id="bookNameDe" class="booking-input" required placeholder="z.B. Max Mustermann">
+            </div>
+            <div class="booking-field">
               <label for="bookDateDe">Reisedatum wählen</label>
               <input type="date" id="bookDateDe" class="booking-input" required min="2026-12-01" value="2026-12-01">
             </div>
@@ -332,6 +336,22 @@
               </div>
               <span class="location-picker-hint">Tippen Sie auf GPS Standort, um Ihren genauen Hotelort zu teilen</span>
             </div>
+            <div class="booking-field">
+              <label for="bookRoomDe">🚪 Zimmernummer <span class="booking-room-badge">Falls im Hotel</span></label>
+              <input type="text" id="bookRoomDe" class="booking-input" placeholder="z.B. 204 oder Villa 12">
+            </div>
+
+            <div class="booking-field booking-grid-2">
+              <div>
+                <label for="bookPhoneDe">📞 Telefonnummer (Ägyptische Nr. bevorzugt)</label>
+                <input type="tel" id="bookPhoneDe" class="booking-input" required placeholder="z.B. +20 10...">
+              </div>
+              <div>
+                <label for="bookWhatsappDe">💬 WhatsApp-Nummer</label>
+                <input type="tel" id="bookWhatsappDe" class="booking-input" required placeholder="z.B. +49 170...">
+              </div>
+            </div>
+
 
             <button type="submit" class="btn btn-whatsapp" style="width:100%; margin-top:10px;" data-wa-tour="Orange Bay Island Cruise" data-wa-price="€30" data-product-id="orange-bay">
               <span>💬 Per WhatsApp reservieren (€30)</span>
@@ -367,7 +387,7 @@
     </a>
   </div>
 
-  <script src="../../assets/js/whatsapp-router.js?v=20261130_v9"></script>
-  <script src="../../assets/js/main.js?v=20261130_v10"></script>
+  <script src="../../assets/js/whatsapp-router.js?v=20261203_v10"></script>
+  <script src="../../assets/js/main.js?v=20261203_v11"></script>
 </body>
 </html>

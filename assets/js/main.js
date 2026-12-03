@@ -384,7 +384,7 @@ window.addEventListener('load', () => {
     { nameAr: 'الجونة', nameEn: 'El Gouna', lat: 27.3950, lng: 33.6800 },
     { nameAr: 'الدهار ووسط البلد', nameEn: 'El Dahar (Downtown)', lat: 27.2450, lng: 33.8150 },
     { nameAr: 'الأحياء وهاواي', nameEn: 'Al Ahyaa', lat: 27.3100, lng: 33.7400 },
-    { nameAr: 'سوما باي وسفاجا', nameEn: 'Soma Bay & Safaga', lat: 26.8500, lng: 33.9900 }
+    { nameAr: 'سوما باي', nameEn: 'Soma Bay', lat: 26.8450, lng: 33.9960 }
   ];
 
   function ensureLeaflet(callback) {

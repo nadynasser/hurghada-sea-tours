@@ -290,6 +290,10 @@
 
           <form action="#booking-form">
             <div class="booking-field">
+              <label for="bookNamePl">👤 Imię i nazwisko (Osoba rezerwująca)</label>
+              <input type="text" id="bookNamePl" class="booking-input" required placeholder="np. Jan Kowalski">
+            </div>
+            <div class="booking-field">
               <label for="bookDatePl">Wybierz datę wycieczki</label>
               <input type="date" id="bookDatePl" class="booking-input" required min="2026-12-01" value="2026-12-01">
             </div>
@@ -324,6 +328,22 @@
               </div>
               <small class="location-picker-hint">📍 Kliknij Wybierz GPS, aby podać dokładną lokalizację na mapie</small>
             </div>
+            <div class="booking-field">
+              <label for="bookRoomPl">🚪 Numer pokoju <span class="booking-room-badge">Jeśli w hotelu</span></label>
+              <input type="text" id="bookRoomPl" class="booking-input" placeholder="np. 204 lub Willa 12">
+            </div>
+
+            <div class="booking-field booking-grid-2">
+              <div>
+                <label for="bookPhonePl">📞 Numer kontaktowy (preferowany egipski)</label>
+                <input type="tel" id="bookPhonePl" class="booking-input" required placeholder="np. +20 10...">
+              </div>
+              <div>
+                <label for="bookWhatsappPl">💬 Numer WhatsApp</label>
+                <input type="tel" id="bookWhatsappPl" class="booking-input" required placeholder="np. +48 600...">
+              </div>
+            </div>
+
 
             <button type="submit" class="btn btn-whatsapp" style="width:100%; margin-top:10px;" data-wa-tour="Wyspa Hula Hula & Snorkeling" data-wa-price="€32" data-product-id="hula-hula">
               <span>💬 Rezerwuj przez WhatsApp (€32)</span>
@@ -359,7 +379,7 @@
     </a>
   </div>
 
-  <script src="../../assets/js/whatsapp-router.js?v=20261130_v9"></script>
-  <script src="../../assets/js/main.js?v=20261130_v10"></script>
+  <script src="../../assets/js/whatsapp-router.js?v=20261203_v10"></script>
+  <script src="../../assets/js/main.js?v=20261203_v11"></script>
 </body>
 </html>

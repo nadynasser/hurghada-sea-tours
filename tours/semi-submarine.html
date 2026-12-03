@@ -262,6 +262,10 @@
 
           <form action="#booking-form">
             <div class="booking-field">
+              <label for="bookName">👤 Full Name (Booking Holder)</label>
+              <input type="text" id="bookName" class="booking-input" required placeholder="e.g. John Smith">
+            </div>
+            <div class="booking-field">
               <label for="subDate">Select Travel Date</label>
               <input type="date" id="subDate" class="booking-input" required min="2026-12-01" value="2026-12-01">
             </div>
@@ -297,14 +301,19 @@
               <span class="location-picker-hint">Tap Pin GPS to auto-share your hotel/resort location</span>
             </div>
 
+                        <div class="booking-field">
+              <label for="bookRoom">🚪 Room No. <span class="booking-room-badge">If at Hotel</span></label>
+              <input type="text" id="bookRoom" class="booking-input" placeholder="e.g. 204 or Villa 12">
+            </div>
+
             <div class="booking-field booking-grid-2">
               <div>
-                <label for="bookRoom">🚪 Room No. <span class="booking-room-badge">If at Hotel</span></label>
-                <input type="text" id="bookRoom" class="booking-input" placeholder="e.g. 204 or Villa 12">
+                <label for="bookPhone">📞 Contact Phone (Egyptian No. Preferred)</label>
+                <input type="tel" id="bookPhone" class="booking-input" required placeholder="e.g. +20 10... or Hotel Ext.">
               </div>
               <div>
-                <label for="bookBackupPhone">📱 Backup WhatsApp (Optional)</label>
-                <input type="tel" id="bookBackupPhone" class="booking-input" placeholder="e.g. +49 170...">
+                <label for="bookWhatsapp">💬 WhatsApp Number</label>
+                <input type="tel" id="bookWhatsapp" class="booking-input" required placeholder="e.g. +49 170... / +20 10...">
               </div>
             </div>
 
@@ -343,7 +352,7 @@
     </a>
   </div>
 
-  <script src="../assets/js/whatsapp-router.js?v=20261130_v9"></script>
-  <script src="../assets/js/main.js?v=20261130_v10"></script>
+  <script src="../assets/js/whatsapp-router.js?v=20261203_v10"></script>
+  <script src="../assets/js/main.js?v=20261203_v11"></script>
 </body>
 </html>
