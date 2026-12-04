@@ -111,11 +111,20 @@
 * **ZeroGPT AI Humanizer ([الرابط](https://www.zerogpt.com/ai-humanizer)):** أداة مجانية سريعة لإعادة هيكلة الجمل وتخطي كواشف الذكاء الاصطناعي.
 * **QuillBot Paraphraser ([الرابط](https://quillbot.com/)):** الخطة المجانية الدائمة لإعادة الصياغة الاحترافية وضبط انسيابية الجمل بالإنجليزية.
 
-### 2. أدوات مجانية لكتابة المقالات من الصفر
-* **Rytr.me ([الرابط](https://rytr.me/)):** يمنح **10,000 حرف شهرياً مجاناً مدى الحياة** لكتابة مسودات ومقدمات السيو.
-* **Writesonic Free Tier ([الرابط](https://writesonic.com/)):** رصيد شهري مجاني لتوليد محتوى السيو.
+### 2. منظومة العمل المعتمدة لكتابة وتقييم المقالات (Content Stack)
+* **أ. استغلال Ahrefs الشهري المجاني (التحليل فقط):** استغلال مستند `AI Content Helper` المجاني (`1/شهر`) + فحص المواضيع والصفحات في `Ahrefs Webmaster Tools` لاستخراج الثغرات (`Topics` & `Headings`) مقابل المنافسين (ملاحظة: `Keywords Explorer` مغلق في الباقة المجانية ويتطلب ترقية).
+* **ب. منصات الكتابة المتخصصة الموصى بها (بدلاً من التوليد العام):**
+  1. **`NeuronWriter` ([الرابط](https://neuronwriter.com/)) — الاختيار الاقتصادي الأقوى للسيو الدلالي (`~$23/شهر`):** يجمع بين تحليل كيانات Google NLP (على غرار SurferSEO بتكلفة أقل كثيراً من `$59–$119` أو `$99` في Ahrefs) وتوجيه الكلمات والروابط الداخلية أثناء الكتابة.
+  2. **`KoalaWriter` ([الرابط](https://koala.sh/)) — الأفضل للمسودات السريعة بطابع بشري (`تجربة مجانية 5,000 كلمة` ثم `$25/شهر`):** يستخدم نماذج متقدمة مع بيانات بحث حية، ويُنصح بعده بإضافة الأسعار الفعلية والروابط الداخلية في [dashboard.html](file:///D:/anti/dashboard.html).
+  3. **المسار المجاني البديل (`$0`):** `Rytr.me` (`10,000` حرف/شهر مدى الحياة) أو `Writesonic Free Tier` + `Ahrefs AI Humanizer` + تجميع ونشر الـ HTML وSchema داخل استوديو الموقع ([dashboard.html](file:///D:/anti/dashboard.html)).
+* **ج. بوابة التقييم الخارجية الإلزامية قبل نشر أي مقال (4 فحوصات):**
+  1. **`SEO Review Tools — Content Analysis` ([الرابط](https://www.seoreviewtools.com/content-analysis/)):** الدرجة المستهدفة **`>= 80/100`** (طول Title `<=60`، Meta Description `<=155`، وجود الكلمة المفتاحية في أول فقرة، H1/H2، صور بـ Alt، وروابط داخلية).
+  2. **`Hemingway Editor` ([الرابط](https://hemingwayapp.com/)):** المستوى المستهدف **`Grade 6–8`**، مع تصفير أو تقليل الجمل الصعبة جداً والمبني للمجهول (`Passive voice`).
+  3. **`WebFX` / `SEO Review Tools Readability` ([الرابط](https://www.seoreviewtools.com/readability-checker/)):** تحقيق مؤشر سهولة قراءة `Flesch >= 65`.
+  4. **`QuillBot AI Content Detector` ([الرابط](https://quillbot.com/ai-content-detector)) أو `ZeroGPT` ([الرابط](https://www.zerogpt.com/)):** التحقق البشري وتعديل أي فقرات تبدو آلية.
+  5. **بعد النشر:** اختبار الرابط فوراً في `Google Rich Results Test` (`Article` + `FAQPage` + `BreadcrumbList` بـ `0` أخطاء) و`PageSpeed Insights`.
 
-### 3. أدوات مجانية لفحص السيو والموبايل
+### 3. أدوات فحص السيو والموبايل
 * **Sitechecker Mobile-Friendly Test ([الرابط](https://sitechecker.pro/mobile-friendly-test/)):** فحص فوري لتوافق الموقع مع الهواتف دون تسجيل.
 * **Google Rich Results Test ([الرابط](https://search.google.com/test/rich-results)):** الأداة الرسمية من جوجل لفحص ظهور النجوم والأسعار والأسئلة الشائعة في نتائج بحث الهاتف.
 
@@ -137,6 +146,46 @@
 | **7** | 8 ديسمبر | What to Bring on a Hurghada Boat Trip | `what to bring on Hurghada boat trip` | `articles/drafts/essential-packing-checklist-hurghada-boat-trip.html` | 623 | 100/100 | **محفوظ بالمسودات 🔒** |
 | **8** | 11 ديسمبر | How Much Do Boat Trips Cost in Hurghada? | `how much do boat trips cost in Hurghada` | `articles/drafts/budgeting-hurghada-sea-trips-costs-guide.html` | 821 | 100/100 | **محفوظ بالمسودات 🔒** |
 | **9** | 15 ديسمبر | Orange Bay Hurghada: Best Photo Spots | `Orange Bay photography tips Hurghada` | `articles/drafts/orange-bay-photo-spots-instagram-guide.html` | 774 | 100/100 | **محفوظ بالمسودات 🔒** |
+
+### خطة الـ 90 يوم المحدثة لمحتوى السيو (4 ديسمبر 2026 – 4 مارس 2027 | تغطية جميع الـ 16 رحلة والصفحات الجديدة)
+
+> **توزيع العمل الشهري:** استغلال مستند Ahrefs المجاني (`1/شهر`: ديسمبر/يناير/فبراير/مارس) لاستخراج المواضيع الناقصة لأقوى مقال تنافسي في الشهر، والكتابة عبر `NeuronWriter` أو `KoalaWriter` ثم التقييم الخارجي عبر `SEO Review Tools (>=80)` + `Hemingway (Grade 6–8)` + `QuillBot/ZeroGPT` قبل النشر في [dashboard.html](file:///D:/anti/dashboard.html).
+
+#### المرحلة الأولى: الأيام 1–30 (4 ديسمبر 2026 – 2 يناير 2027) — نشر المسودات + تغطية الجزر والغواصة الجديدة
+| # | الموعد | عنوان المقال المقترح | الكلمة المفتاحية المستهدفة | الصفحات الجديدة المستهدفة بالربط |
+|:---:|:---|:---|:---|:---|
+| **1** | 4 ديسمبر | Snorkeling for Non-Swimmers in Hurghada *(مسودة #6 جاهزة)* | `snorkeling for non swimmers hurghada` | `snorkeling-coral-reef`, `semi-submarine`, `sindbad-submarine` |
+| **2** | 8 ديسمبر | What to Bring on a Hurghada Boat Trip *(مسودة #7 جاهزة)* | `what to bring on hurghada boat trip` | جميع الـ 16 رحلة |
+| **3** | 11 ديسمبر | How Much Do Boat Trips Cost in Hurghada? *(مسودة #8 بعد تحديث التوصيل)* | `hurghada boat trips prices` | كل الكتالوج (تضمين مناطق `€0 / €5 / €8` بدون سفاجا) |
+| **4** | 15 ديسمبر | Orange Bay Hurghada: Best Photo Spots *(مسودة #9 جاهزة)* | `orange bay photo spots hurghada` | `orange-bay-island`, `hula-hula-island` |
+| **5** | 19 ديسمبر | Mahmya vs Paradise vs Eden Island Hurghada: Which Island Wins? | `mahmya vs paradise island hurghada` | `mahmya-island`, `paradise-island`, `eden-island` (`EN + AR`) |
+| **6** | 23 ديسمبر | Sindbad Submarine (25m) vs Semi-Submarine (3m) in Hurghada | `sindbad submarine vs semi submarine` | `sindbad-submarine`, `semi-submarine` (`EN + AR`) |
+| **7** | 27 ديسمبر | Hurghada Hotel Transfers Guide: Makadi, Sahl Hasheesh, El Gouna &amp; Soma Bay | `hurghada excursions hotel pickup fees` | جميع صفحات الحجز الـ 47 (بما فيها `€5` و`€8`) |
+| **8** | 31 ديسمبر | Best Time to Visit Hurghada for Boat Trips &amp; Sea Temperature | `best time to visit hurghada snorkeling` | عموم الكتالوج (مقال موسمي ركيزة — يُنصح بفحصه في مستند Ahrefs) |
+
+#### المرحلة الثانية: الأيام 31–60 (3 يناير – 1 فبراير 2027) — تغطية أنشطة المغامرات والرحلات الخاصة الجديدة
+| # | الموعد | عنوان المقال المقترح | الكلمة المفتاحية المستهدفة | الصفحات الجديدة المستهدفة بالربط |
+|:---:|:---|:---|:---|:---|
+| **9** | 4 يناير | Scuba Diving in Hurghada for Beginners: First-Time PADI Discover Guide | `scuba diving hurghada for beginners` | `scuba-diving`, `ar/tours/scuba-diving` |
+| **10** | 8 يناير | Horseback Riding &amp; Swimming with Horses on Hurghada Beach | `horse riding on the beach hurghada` | `horse-riding-beach`, `ar/tours/horse-riding-beach` |
+| **11** | 12 يناير | Parasailing &amp; Water Sports in Hurghada: Safety, Weight &amp; Prices | `parasailing hurghada price safety` | `parasailing-water-sports`, `ar/tours/parasailing-water-sports` |
+| **12** | 16 يناير | Hurghada Romantic Sunset Dinner Cruise: Menu &amp; What to Expect | `hurghada sunset dinner cruise` | `sunset-dinner-cruise`, `ar/tours/sunset-dinner-cruise` |
+| **13** | 20 يناير | Deep Sea Fishing in Hurghada: Seasons, Species &amp; Private Yachts | `deep sea fishing trip hurghada` | `fishing-trip`, `ar/tours/fishing-trip` |
+| **14** | 24 يناير | Utopia Island from Hurghada (Safaga Bay): Glass Boat &amp; Reefs Guide | `utopia island hurghada safaga` | `utopia-island`, `ar/tours/utopia-island` |
+| **15** | 28 يناير | Dolphin House Hurghada Ethics: Swimming Responsibly with Wild Dolphins | `swim with wild dolphins hurghada` | `dolphin-house` (بناء موثوقية E-E-A-T — مستند Ahrefs لشهر يناير) |
+| **16** | 1 فبراير | Private Speedboat vs Group Boat Cruise in Hurghada: Cost Breakdown | `private speedboat hurghada price` | `private-speedboat`, `orange-bay-island` |
+
+#### المرحلة الثالثة: الأيام 61–90 (2 فبراير – 4 مارس 2027) — التوسع باللغات الخمس (AR / DE / PL / RU) ومراجعة الترتيب
+| # | الموعد | المقال / المهمة | السوق المستهدف | الهدف المباشر |
+|:---:|:---|:---|:---|:---|
+| **17** | 6 فبراير | مقارنة جزر الغردقة بالعربي: أورانج باي أم هولا هولا أم بارادايس أم محمية؟ | `AR` (مصر والخليج) | دعم الترافيك العربي العالي (`/ar/` أول صفحة حققت نقرة في جوجل) |
+| **18** | 10 فبراير | دليل أسعار رحلات الغردقة البحرية وسياسة الأطفال والتوصيل 2027 | `AR` | رفع التحويلات من مصر والسعودية (`16` رحلة عربية) |
+| **19** | 14 فبراير | Hurghada with Kids &amp; Seniors: Top 5 Calm No-Swimming Sea Trips | `EN` | ربط `sindbad-submarine`, `semi-submarine`, `sunset-dinner-cruise`, `utopia-island` |
+| **20** | 18 فبراير | Giftun Island National Park Fees &amp; Reef Conservation Rules | `EN` | الإجابة عن رسوم المحمية ورفع الموثوقية |
+| **21** | 22 فبراير | Bootstouren ab Makadi Bay, Soma Bay &amp; El Gouna: Transfer &amp; Preise | `DE` (ألمانيا) | دعم السوق الألماني (أعلى زوار GA4) وصفحات `/de/tours/` |
+| **22** | 25 فبراير | Wycieczki morskie Hurghada po polsku: Orange Bay, Delfiny i Ceny | `PL` (بولندا) | استثمار الظهور المرتفع لصفحة `/pl/` في Search Console |
+| **23** | 28 فبراير | Морские экскурсии в Хургаде 2027: Оранж Бей, дельфины и без предоплаты | `RU` (روسيا) | دعم صفحات `/ru/` وتحسين CTR |
+| **24** | 4 مارس | **مراجعة الـ 90 يوم (`Refresh Audit`):** تحديث المقالات في الصفحة الثانية من جوجل | جميع اللغات | استغلال مستند Ahrefs لشهر فبراير/مارس لدفع المقالات إلى Top 3 |
 
 ---
 
