@@ -791,4 +791,15 @@
     </image:image>
   </url>
 
+  <url>
+    <loc>https://hurghadaseatours.com/articles/snorkeling-for-non-swimmers-hurghada</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://hurghadaseatours.com/assets/images/tours/tour-snorkeling.jpg</image:loc>
+      <image:title>Snorkeling for Non Swimmers in Hurghada: Safe Guide (2026)</image:title>
+    </image:image>
+  </url>
+
 </urlset>

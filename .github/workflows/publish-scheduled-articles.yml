@@ -1,0 +1,36 @@
+name: Publish Scheduled SEO Articles
+
+on:
+  schedule:
+    - cron: '5 7 * * *' # Daily at 09:05 AM Africa/Cairo
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-articles:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Publish due scheduled articles
+        run: node scripts/publish-due-articles.js
+
+      - name: Commit and push newly published articles
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "Hurghada Sea Tours Bot"
+            git config user.email "bot@hurghadaseatours.com"
+            git add articles/ sitemap.xml
+            git commit -m "chore(content): auto-publish scheduled SEO article(s)"
+            git push
+          else
+            echo "No scheduled articles due today."
+          fi
